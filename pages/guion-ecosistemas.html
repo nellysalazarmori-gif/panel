@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ecosistemas de Innovación (Dr. Luis Rivera) · Panel de Nelly</title>
+  <style>
+    
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #2952FF;
+  --speech-bg: #EFF6FF;
+  --speech-border: #2952FF;
+  --en-bg: #FEF9C3;
+  --en-border: #EAB308;
+  --es-bg: #F8FAFC;
+  --font-scale: 1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      background: #F1F5F9;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .back-btn:hover { background: #E2E8F0; text-decoration: none; }
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-controls button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .font-controls button:active { background: #E2E8F0; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    .doc-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #EFF6FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .content {
+      font-size: calc(16px * var(--font-scale));
+    }
+    .content h1 { font-size: 1.45em; line-height: 1.25; margin: 0 0 12px; }
+    .content h2 {
+      font-size: 1.2em;
+      line-height: 1.3;
+      color: #1D4ED8;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .content h3 { font-size: 1.05em; margin: 18px 0 8px; color: var(--text); }
+    .content p { margin: 8px 0 12px; }
+    .content ul, .content ol { padding-left: 22px; margin: 8px 0 14px; }
+    .content li { margin-bottom: 6px; }
+    .content hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    .content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    blockquote.speech {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: var(--speech-bg);
+      border-left: 4px solid var(--speech-border);
+      border-radius: 0 12px 12px 0;
+    }
+    blockquote.speech p { margin: 0 0 10px; }
+    blockquote.speech p:last-child { margin-bottom: 0; }
+    .en-line {
+      margin: 12px 0 6px;
+      padding: 13px 16px;
+      background: var(--en-bg);
+      border-left: 4px solid var(--en-border);
+      border-radius: 0 10px 10px 0;
+      font-weight: 500;
+    }
+    .es-line {
+      margin: 0 0 16px;
+      padding: 10px 16px;
+      background: var(--es-bg);
+      border-left: 3px solid #CBD5E1;
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+    .check-item {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0F172A; color: #FFFFFF; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-btn" href="../index.html">← Volver al Panel</a>
+    <div class="font-controls">
+      <button type="button" onclick="adjustFont(-0.1)" aria-label="Reducir texto">A−</button>
+      <button type="button" onclick="adjustFont(0)" aria-label="Tamaño normal">A</button>
+      <button type="button" onclick="adjustFont(0.1)" aria-label="Agrandar texto">A+</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="doc-header">
+      <span class="badge">Deep Tech — UNMSM</span>
+      <h1 style="margin:0;font-size:24px;line-height:1.25;">Ecosistemas de Innovación (Dr. Luis Rivera)</h1>
+      <div class="doc-meta">3:00 p. m. · Español · Defensa oral 5 min (Proteínas + IA) · Sincronizado: 11/12/2026 06:59 PM Lima</div>
+    </div>
+    <article class="content">
+      <h1>Guion de Defensa Oral (5 minutos) — Ecosistemas de Innovación (UNMSM)</h1>
+<p><strong>Curso:</strong> Ecosistemas de Innovación en Tecnologías Avanzadas y Comunicación Científica (Dr. Luis Antonio Rivera Escriba) <strong>Tema:</strong> Diseño computacional de proteínas impulsado por IA como tecnología <em>Deep Tech</em> <strong>Meta:</strong> Demostrar dominio total de autoría (25% de la nota final) con claridad, cero memorización robótica y argumentos sólidos de Ingeniería de Sistemas.</p>
+<hr>
+<h2>Estructura de los 5 minutos</h2>
+<h3>1. Gancho y problema (45 segundos)</h3>
+<blockquote class="speech"><p>«Buenas tardes, doctor y compañeros. Cuando pensamos en IA generativa solemos pensar en texto o imágenes, pero hoy uno de los campos <em>Deep Tech</em> de mayor impacto industrial es el <strong>diseño computacional de proteínas</strong>. Modelos como <em>AlphaFold2</em>, <em>ProteinMPNN</em> y <em>RFdiffusion</em> ya permiten diseñar proteínas <em>in silico</em> con alta precisión. Sin embargo, tener un gran algoritmo no garantiza un producto industrial. Mi trabajo estudia precisamente <strong>cómo se articulan los ecosistemas de innovación y transferencia tecnológica</strong> para cruzar ese salto del laboratorio a la industria.»</p></blockquote>
+<h3>2. Enfoque de Ingeniería de Sistemas + Delimitación (1 minuto)</h3>
+<blockquote class="speech"><p>«Desde la Ingeniería de Sistemas, el diseño proteico funciona como un sistema ciberfísico iterativo llamado ciclo <strong>DBTL</strong> (<em>Design–Build–Test–Learn</em>): la IA acelera la fase <em>Design</em>, pero cada candidato debe pasar por síntesis de ADN, laboratorio húmedo y ensayos funcionales para retroalimentar el modelo. Además, el artículo hace una distinción que suele confundirse en reportes comerciales: separa la <strong>biotecnología clásica</strong>, la <strong>fermentación de precisión</strong> —donde uso a <em>The EVERY Company</em> solo como contraste contextual— y el **diseño <em>de novo</em> con IA**, que es nuestro núcleo.»</p></blockquote>
+<h3>3. Modelo ampliado, Hipótesis H1 y los 3 Casos (1 min 45 s)</h3>
+<blockquote class="speech"><p>«Para analizarlo, propongo un modelo ampliado de la Triple Hélice con <strong>intermediarios clave</strong> (TTOs, <em>biofoundries</em> y CDMOs) y una hipótesis central (<strong>H1</strong>): <em>al abaratar la IA el diseño in silico, el cuello de botella real se desplaza hacia los datos funcionales experimentales, la manufactura y la regulación.</em> Diseñé un estudio de casos múltiples contrastando <strong>tres configuraciones funcionales distintas</strong> bajo seis dimensiones (D1–D6) y reglas estrictas para separar evidencia verificada (<strong>V</strong>) de afirmaciones comerciales (<strong>AC</strong>): 1. <strong>IPD (University of Washington):</strong> ciencia abierta + modelos fundacionales públicos + transferencia vía su oficina <strong>UW CoMotion</strong> hacia más de 11 <em>spin-offs</em> (como <em>Icosavax</em>, adquirida por AstraZeneca por hasta USD 1,100 millones). 2. <strong>Cradle Bio:</strong> plataforma B2B de <em>software</em> de IA acoplada a un <em>wet-lab</em> propio, que captura datos funcionales para optimizar proteínas de clientes farmacéuticos. 3. <strong>Arzeda:</strong> nacida del laboratorio de David Baker en UW, que adopta una ruta <em>asset-light</em> mediante alianzas de desarrollo conjunto (Unilever) y licenciamiento global exclusivo (MANE) para delegar la planta industrial al socio incumbente.»</p></blockquote>
+<h3>4. Tech Transfer Blueprint + Plan de Divulgación (1 minuto)</h3>
+<blockquote class="speech"><p>«Como aporte aplicado del curso, el trabajo cierra con dos piezas: - Un <strong>Tech Transfer Blueprint</strong> con estrategia dual de PI (algoritmos base abiertos para atraer talento, pero secuencias y procesos patentados antes de divulgar), uso de <em>biofoundries</em> en TRL 4–5 y licenciamiento temprano en TRL 6–8 — adaptable a la <strong>UNMSM</strong> conectando Ingeniería de Sistemas con Ciencias Biológicas mediante fondos CONCYTEC/ProCiencia. - Un <strong>Plan de Divulgación Científica</strong> en tres niveles: intrapares (artículo + datos FAIR en Zenodo), extrapares técnico (<em>Policy Brief</em> para TTOs e inversores) y ciudadanía/reguladores (lenguaje claro para combatir el <em>hype</em>).»</p></blockquote>
+<h3>5. Cierre (30 segundos)</h3>
+<blockquote class="speech"><p>«En resumen, la ventaja competitiva en <em>Deep Tech</em> no está solo en entrenar el mejor modelo de IA, sino en diseñar el ecosistema que conecta datos experimentales, propiedad intelectual y capacidad industrial. Muchas gracias, quedo atenta a sus preguntas.»</p></blockquote>
+<hr>
+<h2>5 Preguntas Probables del Dr. Rivera (y cómo responder en 20 segundos)</h2>
+<ol><li><strong>¿Por qué elegiste proteínas con IA si eres de Ingeniería de Sistemas?</strong></li></ol>
+<p><em>Respuesta:</em> «Porque es el ejemplo más claro de convergencia <em>Deep Tech</em> (como plantea De La Tour et al.): el núcleo computacional son redes neuronales de grafos, modelos de difusión y arquitectura de datos en un ciclo ciberfísico DBTL. El aporte de Sistemas es justamente modelar los flujos de datos, la interoperabilidad entre lo digital y lo físico y la gobernanza del ecosistema.»</p>
+<ol><li><strong>¿Cuál es la diferencia real entre tus tres casos?</strong></li></ol>
+<p><em>Respuesta:</em> «Representan tres respuestas distintas al mismo problema: el <strong>IPD</strong> maximiza ciencia abierta y transfiere vía TTO y <em>spin-outs</em>; <strong>Cradle</strong> monetiza la herramienta B2B invirtiendo en su propio <em>wet-lab</em> para cerrar el ciclo de datos; y <strong>Arzeda</strong> evita construir fábricas propias delegando manufactura y regulación a incumbentes mediante JDAs y licencias exclusivas.»</p>
+<ol><li>**¿Cómo evitas caer en propaganda o <em>hype</em> de las startups?**</li></ol>
+<p><em>Respuesta:</em> «Implementé una regla explícita de codificación de evidencia en las seis dimensiones: separo hechos corroborados por <em>papers</em> o registros SEC (<strong>V</strong>) de métricas promocionales declaradas solo por la empresa (<strong>AC</strong>), y marco abiertamente los datos confidenciales (<strong>ND</strong>) o la ausencia de publicaciones revisadas por pares (<strong>AD</strong>, como en Cradle).»</p>
+<ol><li>**¿Qué tan viable es aplicar ese <em>Tech Transfer Blueprint</em> en la UNMSM o en Perú?**</li></ol>
+<p><em>Respuesta:</em> «No necesitamos replicar una mega-planta industrial en Lima. Lo viable es aprovechar nuestra fortaleza en Ingeniería de Sistemas e IA para el diseño <em>in silico</em> (TRL 1–3), articularnos con Ciencias Biológicas y fondos ProCiencia/CONCYTEC para validación temprana, y licenciar o co-desarrollar con industria regional o internacional en TRL 6–8, siguiendo la lógica <em>asset-light</em> de Arzeda.»</p>
+<ol><li><strong>¿Cuál es la diferencia entre comunicación científica y divulgación en tu plan?</strong></li></ol>
+<p><em>Respuesta:</em> «Siguiendo a Wilson Costa Bueno (2010) y Bucchi &amp; Trench (2021), la <strong>comunicación científica</strong> es intrapares (entre especialistas, buscando reproducibilidad y validación, como el <em>paper</em> y el repositorio Zenodo), mientras que la <strong>divulgación</strong> es extrapares (traducir riesgos y beneficios a TTOs, inversores, reguladores y ciudadanos sin caer en promesas exageradas).»</p>
+    </article>
+    <div class="footer-note">Panel personal de estudio de Nelly · Actualizado automáticamente desde los archivos fuente</div>
+  </main>
+  <script>
+    let scale = parseFloat(localStorage.getItem('panelFontScale') || '1');
+    document.documentElement.style.setProperty('--font-scale', scale);
+    function adjustFont(delta) {
+      scale = delta === 0 ? 1 : Math.min(1.5, Math.max(0.8, +(scale + delta).toFixed(2)));
+      localStorage.setItem('panelFontScale', scale);
+      document.documentElement.style.setProperty('--font-scale', scale);
+    }
+  </script>
+</body>
+</html>

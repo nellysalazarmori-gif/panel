@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Geometría / Manifold Learning (Prof. Saurabh Singh) · Panel de Nelly</title>
+  <style>
+    
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #2952FF;
+  --speech-bg: #EFF6FF;
+  --speech-border: #2952FF;
+  --en-bg: #FEF9C3;
+  --en-border: #EAB308;
+  --es-bg: #F8FAFC;
+  --font-scale: 1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      background: #F1F5F9;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .back-btn:hover { background: #E2E8F0; text-decoration: none; }
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-controls button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .font-controls button:active { background: #E2E8F0; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    .doc-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #EFF6FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .content {
+      font-size: calc(16px * var(--font-scale));
+    }
+    .content h1 { font-size: 1.45em; line-height: 1.25; margin: 0 0 12px; }
+    .content h2 {
+      font-size: 1.2em;
+      line-height: 1.3;
+      color: #1D4ED8;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .content h3 { font-size: 1.05em; margin: 18px 0 8px; color: var(--text); }
+    .content p { margin: 8px 0 12px; }
+    .content ul, .content ol { padding-left: 22px; margin: 8px 0 14px; }
+    .content li { margin-bottom: 6px; }
+    .content hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    .content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    blockquote.speech {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: var(--speech-bg);
+      border-left: 4px solid var(--speech-border);
+      border-radius: 0 12px 12px 0;
+    }
+    blockquote.speech p { margin: 0 0 10px; }
+    blockquote.speech p:last-child { margin-bottom: 0; }
+    .en-line {
+      margin: 12px 0 6px;
+      padding: 13px 16px;
+      background: var(--en-bg);
+      border-left: 4px solid var(--en-border);
+      border-radius: 0 10px 10px 0;
+      font-weight: 500;
+    }
+    .es-line {
+      margin: 0 0 16px;
+      padding: 10px 16px;
+      background: var(--es-bg);
+      border-left: 3px solid #CBD5E1;
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+    .check-item {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0F172A; color: #FFFFFF; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-btn" href="../index.html">← Volver al Panel</a>
+    <div class="font-controls">
+      <button type="button" onclick="adjustFont(-0.1)" aria-label="Reducir texto">A−</button>
+      <button type="button" onclick="adjustFont(0)" aria-label="Tamaño normal">A</button>
+      <button type="button" onclick="adjustFont(0.1)" aria-label="Agrandar texto">A+</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="doc-header">
+      <span class="badge">Deep Tech — UNMSM</span>
+      <h1 style="margin:0;font-size:24px;line-height:1.25;">Geometría / Manifold Learning (Prof. Saurabh Singh)</h1>
+      <div class="doc-meta">6:00 p. m. · Bilingüe EN/ES · UCI HAR (Grupo 2) · Sincronizado: 11/12/2026 06:59 PM Lima</div>
+    </div>
+    <article class="content">
+      <h1>Presentation script / Guion de la presentación — Manifold Learning on UCI HAR</h1>
+<p>Cada párrafo aparece primero en inglés, resaltado en amarillo: es exactamente lo que se dice en voz alta. Debajo va su traducción al español, para entenderlo y ensayarlo. La presentación dura unos 11:30 en cuatro bloques continuos: Nelly → Angela → Cesar (código en Colab) → Angela. [Click] indica cuándo avanzar a la siguiente animación.</p>
+<h2>Orden, tiempos y preparación</h2>
+<div class="table-wrap"><table><tr><th>Bloque</th><th>Quién</th><th>Qué se muestra</th><th>Tiempo</th></tr><tr><td>1 · El problema
+Teoría y método</td><td>Nelly</td><td>Diapositivas 1–6: portada, problema, objetivos, literatura, metodología</td><td>2:15</td></tr><tr><td>2 · El código</td><td>Angela</td><td>Diapositivas 7 Y 8
+COLAB : CONFIGURACIÓN HASTA CONECTIVIDAD</td><td>2:45</td></tr><tr><td>3 · El código</td><td>Cesar</td><td>Notebook en Google Colab, de arriba hacia abajo
+COLAB: RESULTADOS HASTA EL DEMO</td><td>5:00</td></tr><tr><td>4 · Cierre</td><td>Nelly</td><td>Diapositivas 9–12: conclusiones, recomendación, limitaciones y future scope, referencias</td><td>1:30</td></tr><tr><td>Total</td><td></td><td></td><td>≈ 11:30</td></tr></table></div>
+<p>Antes de empezar (10 minutos antes):</p>
+<p class="check-item">☐ Abrir Colab con el notebook v2, subir notebook_v2_paquete.zip y ejecutar !unzip -o notebook_v2_paquete.zip.</p>
+<p class="check-item">☐ Poner FAST_MODE = True en la sección 0 y hacer Entorno de ejecución → Ejecutar todas (unos 20 segundos). Verificar que diga &quot;Benchmark source: CACHED results&quot;.</p>
+<p class="check-item">☐ Zoom del navegador al 125% para que el código se lea desde atrás.</p>
+<p class="check-item">☐ Abrir la presentación en modo Present (pantalla completa). Cada [Click] es la flecha derecha.</p>
+<p class="check-item">☐ Ensayar el cambio de pantalla: presentación → Colab (Cesar) → presentación en la diapositiva 9 (Angela).</p>
+<p class="check-item">☐ Tener a mano la diapositiva oculta de respaldo con las preguntas probables (después de la 12).</p>
+<h2>Block 1 · Nelly — The problem / El problema (≈ 2:15)</h2>
+<h3>Slide 1 · Cover / Portada (≈ 15 s)</h3>
+<div class="en-line">EN · Good morning, Professor Singh and classmates. We are Nelly Salazar, Angela Acosta and Cesar Villar, and our project is Problem 2: Manifold Learning on the UCI Human Activity Recognition dataset. In the next eleven minutes I will present the problem and our objectives; Angela will explain the mathematics and our method; Cesar will walk you through the code and the results live; and Angela will close with our conclusions and future work.</div>
+<div class="es-line">ES · Buenos días, profesor Singh y compañeros. Somos Nelly Salazar, Angela Acosta y Cesar Villar, y nuestro proyecto es el Problema 2: Manifold Learning sobre el dataset UCI Human Activity Recognition. En los próximos once minutos yo presentaré el problema y nuestros objetivos; Angela explicará la matemática y nuestro método; Cesar les mostrará el código y los resultados en vivo; y Angela cerrará con las conclusiones y el trabajo futuro.</div>
+<h3>Slide 2 · The problem / El problema (≈ 1 min)</h3>
+<div class="en-line">EN · Human activity recognition uses the sensors of a smartphone to recognise what a person is doing: walking, going up or down stairs, sitting, standing or lying down. In the UCI HAR dataset, 30 volunteers wore a phone at the waist. Every 2.56 seconds of signal is described by 561 engineered features, which gives 10,299 windows and 6 activities [1]. That is a lot of numbers. On phones and wearables every feature costs memory, time and battery. Distance-based classifiers such as k-nearest neighbours become slow: in our experiments, prediction is about ten times slower with 561 features than with 63. And many features repeat the same information. So our key question is: does the useful information actually live on a much smaller, possibly curved, surface inside this 561-dimensional space? That surface is what we call a manifold.</div>
+<div class="es-line">ES · El reconocimiento de actividades humanas usa los sensores del celular para saber qué está haciendo una persona: caminar, subir o bajar escaleras, estar sentada, parada o echada. En el dataset UCI HAR, 30 voluntarios llevaron un celular en la cintura. Cada 2.56 segundos de señal se describen con 561 variables, lo que da 10,299 ventanas y 6 actividades [1]. Son muchos números. En celulares y dispositivos portátiles cada variable cuesta memoria, tiempo y batería. Los clasificadores basados en distancias, como k-vecinos más cercanos, se vuelven lentos: en nuestros experimentos predecir es unas diez veces más lento con 561 variables que con 63. Además, muchas variables repiten la misma información. Por eso nuestra pregunta clave es: ¿la información útil vive en realidad sobre una superficie mucho más pequeña, posiblemente curva, dentro de este espacio de 561 dimensiones? A esa superficie la llamamos manifold.</div>
+<h3>Slide 3 · Objectives / Objetivos (≈ 40 s)</h3>
+<div class="en-line">EN · Our general objective is to measure how two manifold learning methods, Isomap and Locally Linear Embedding, change classification accuracy and computational cost. To make the comparison fair, every method uses the same classifier and the same target dimension. [Click] First question: how much accuracy do we lose when we compress 561 features into only 15 dimensions? That is a 97.3% reduction. [Click] Second: do the nonlinear methods, Isomap and LLE, beat linear PCA at the same dimension? [Click] Third: how does the number of neighbours, k, change accuracy, the quality of the embedding and the runtime? [Click] We compare everything against two reference points: the original 561 features, and PCA keeping 90% of the variance, which needs 63 dimensions.</div>
+<div class="es-line">ES · Nuestro objetivo general es medir cómo dos métodos de manifold learning, Isomap y Locally Linear Embedding, cambian la exactitud de clasificación y el costo computacional. Para que la comparación sea justa, todos los métodos usan el mismo clasificador y la misma dimensión final. [Click] Primera pregunta: ¿cuánta exactitud perdemos al comprimir 561 variables en solo 15 dimensiones? Es una reducción del 97.3%. [Click] Segunda: ¿los métodos no lineales, Isomap y LLE, superan a PCA, que es lineal, con la misma dimensión? [Click] Tercera: ¿cómo cambia el número de vecinos, k, la exactitud, la calidad del embedding y el tiempo? [Click] Todo se compara con dos referencias: las 561 variables originales y PCA conservando el 90% de la varianza, que necesita 63 dimensiones.</div>
+<h3>Slide 4 · Literature / Literatura (≈ 45 s)</h3>
+<div class="en-line">EN · We reviewed five recent papers. Balaha and Hassan used linear reduction and topological features on this same dataset, but only linear methods [2]. Srivastava and Jangid showed that 80% of the features can be removed with little loss, but they select existing features instead of learning new coordinates [3]. Wang and colleagues showed that embedding methods usually keep either the local or the global structure, rarely both [4]. Huang and colleagues argue that an embedding must be judged on several criteria, not one score [5]. And Zhang and colleagues show that accuracy must always be reported together with computing time [6]. The gap we fill: nobody had compared PCA, Isomap and LLE on UCI HAR, with a split where no person appears in both training and test, reporting accuracy, trustworthiness and runtime together. Now Angela will explain the mathematics behind these methods.</div>
+<div class="es-line">ES · Revisamos cinco artículos recientes. Balaha y Hassan usaron reducción lineal y características topológicas sobre este mismo dataset, pero solo métodos lineales [2]. Srivastava y Jangid mostraron que se puede eliminar el 80% de las variables con poca pérdida, pero seleccionan variables existentes en lugar de aprender coordenadas nuevas [3]. Wang y colegas mostraron que los métodos de embedding suelen conservar la estructura local o la global, pero rara vez ambas [4]. Huang y colegas proponen juzgar un embedding con varios criterios, no con uno solo [5]. Y Zhang y colegas muestran que la exactitud siempre debe reportarse junto con el tiempo de cómputo [6]. El vacío que cubrimos: nadie había comparado PCA, Isomap y LLE en UCI HAR, con una división donde ninguna persona aparece a la vez en entrenamiento y prueba, reportando juntos exactitud, trustworthiness y tiempo. Ahora Angela les explicará la matemática detrás de estos métodos.</div>
+<h2>Block 2 ·  Theory and method / Teoría y método (≈ 2:45)</h2>
+<h3>Slide 5 · Three ways to flatten the data / Tres formas de aplanar los datos (≈ 1:15)</h3>
+<div class="en-line">EN · Thank you, Nelly. We compare three ways of flattening the data. PCA is the linear baseline: it diagonalises the covariance matrix and projects the data onto the directions of largest variance. Think of it as a straight shadow of the data. It keeps the global variance, but it cannot unfold a curved surface. Isomap [7] works in three steps: it connects each point to its k nearest neighbours, measures distances by walking along that graph with Dijkstra&#x27;s algorithm, which gives geodesic distances, and then places the points in 15 dimensions with classical multidimensional scaling. So it keeps distances measured along the data. LLE [8] assumes that small neighbourhoods are almost flat. It writes each point as a weighted combination of its k neighbours, with weights that add up to one, and then looks for 15-dimensional points that can be rebuilt with exactly the same weights. That is an eigenvector problem on the matrix M. LLE keeps local neighbourhoods but not global distances. Cesar will show this live on a synthetic Swiss roll in a moment.</div>
+<div class="es-line">ES · Gracias, Nelly. Comparamos tres formas de aplanar los datos. PCA es la referencia lineal: diagonaliza la matriz de covarianza y proyecta los datos sobre las direcciones de mayor varianza. Piénsenlo como una sombra recta de los datos. Conserva la varianza global, pero no puede desenrollar una superficie curva. Isomap [7] trabaja en tres pasos: conecta cada punto con sus k vecinos más cercanos, mide las distancias caminando sobre ese grafo con el algoritmo de Dijkstra, lo que da las distancias geodésicas, y luego ubica los puntos en 15 dimensiones con escalamiento multidimensional clásico (MDS). Así conserva las distancias medidas a lo largo de los datos. LLE [8] supone que los vecindarios pequeños son casi planos. Escribe cada punto como una combinación ponderada de sus k vecinos, con pesos que suman uno, y luego busca puntos de 15 dimensiones que se puedan reconstruir con exactamente los mismos pesos. Eso es un problema de vectores propios sobre la matriz M. LLE conserva los vecindarios locales, pero no las distancias globales. En un momento Cesar les mostrará esto en vivo con un Swiss roll sintético.</div>
+<h3>Slide 6 · How we judge each representation / Cómo juzgamos cada representación (≈ 45 s)</h3>
+<div class="en-line">EN · To judge each representation we use three tools. Trustworthiness [11] checks the geometry: for each point, it looks at its 15 nearest neighbours in the new space and penalises those that were not close in the original space. A value of 1 means no false neighbours. Macro-F1 averages the F1-score of the six activities, so the hard activities, like sitting and standing, count as much as the easy ones. And to isolate the effect of the representation, we always use the same classifier: k-nearest neighbours with 8 neighbours and Manhattan distance, where closer neighbours have a bigger vote. [Click] We also measure time: fitting, transforming new data and predicting, separately, because fitting happens once but transforming happens for every new window.</div>
+<div class="es-line">ES · Para juzgar cada representación usamos tres herramientas. La trustworthiness [11] revisa la geometría: para cada punto mira sus 15 vecinos más cercanos en el espacio nuevo y penaliza a los que no estaban cerca en el espacio original. Un valor de 1 significa que no hay vecinos falsos. El macro-F1 promedia el F1 de las seis actividades, así que las actividades difíciles, como estar sentado y parado, cuentan tanto como las fáciles. Y para aislar el efecto de la representación, siempre usamos el mismo clasificador: k-vecinos más cercanos con 8 vecinos y distancia Manhattan, donde los vecinos más cercanos tienen más peso en el voto. [Click] También medimos el tiempo de ajuste, de transformación y de predicción por separado, porque el ajuste se hace una vez, pero la transformación se hace con cada ventana nueva.</div>
+<h3>Slide 7 · A leak-free pipeline / Pipeline sin fuga de datos (≈ 45 s) ANGELA</h3>
+<div class="en-line">EN · This is our method, which we call Algorithm 1 in the report. We start from the 10,299 windows and keep the official split by person: 21 subjects for training and 9 different subjects for testing. We standardise the features using only the training data. Then we reduce to 15 dimensions with PCA, Isomap or LLE, classify with the same 8-nearest-neighbour model, and evaluate accuracy, macro-F1, trustworthiness and time. [Click] Three rules make it reliable.</div>
+<p>First, no leakage: no person appears in both sets, and every model is fitted only on the training subjects.</p>
+<p>Second, an honest choice of k: we select it by cross-validation grouped by subject, never by looking at the test set.</p>
+<p>Third, a fair comparison: we test the differences with a bootstrap over subjects [15] and the exact McNemar test [14].</p>
+<div class="es-line">ES · Este es nuestro método, que en el informe llamamos Algorithm 1. Partimos de las 10,299 ventanas y mantenemos la división oficial por persona: 21 sujetos para entrenar y 9 sujetos distintos para probar. Estandarizamos las variables usando solo los datos de entrenamiento. Luego reducimos a 15 dimensiones con PCA, Isomap o LLE, clasificamos con el mismo modelo de 8 vecinos y evaluamos exactitud, macro-F1, trustworthiness y tiempo. [Click] Tres reglas lo hacen confiable. Primera, sin fuga de datos: ninguna persona aparece en ambos grupos y todos los modelos se ajustan solo con los sujetos de entrenamiento. [Click] Segunda, una elección honesta de k: la escogemos con validación cruzada agrupada por sujeto, nunca mirando el conjunto de prueba. [Click] Tercera, una comparación justa: probamos las diferencias con un bootstrap por sujetos [15] y la prueba exacta de McNemar [14].</div>
+<h3>Slide 8 · Hand-over to the code / Transición al código (≈ 5 s)</h3>
+<div class="en-line">EN · Now we  will show you all of this running in the code.</div>
+<h2>Block 3 · Angela/ Cesar — The code in Colab / El código en Colab (≈ 5:00)</h2>
+<p>Cesar recorre el notebook de arriba hacia abajo, sin saltar hacia atrás. Todo ya está ejecutado con FAST_MODE = True, así que solo hace scroll, señala y habla.</p>
+<div class="table-wrap"><table><tr><th>Paso</th><th>Tiempo</th><th>Sección del notebook</th><th>Qué hacer en pantalla</th></tr><tr><td>1</td><td>0:00–0:20</td><td>0 · Configuración</td><td>Mostrar la celda de parámetros y la salida del entorno</td></tr><tr><td>2</td><td>0:20–1:20</td><td>1 y 1.1 · Swiss roll</td><td>Mostrar la Figura 1; mover el slider a k = 3, luego 12, luego 40</td></tr><tr><td>3</td><td>1:20–2:00</td><td>2–4 · Datos y Algorithm
+5  - 6</td><td>Señalar el assert de sujetos y la función run_reducer</td></tr><tr><td>4</td><td>2:00–2:20</td><td>7 y 8 · Conectividad</td><td>Mostrar la tabla de componentes por k</td></tr><tr><td>5</td><td>2:20–3:00</td><td>9 · Resultados</td><td>Tabla 1 (11 configuraciones) y Tabla 2 (F1 por actividad)</td></tr><tr><td>6</td><td>3:00–4:00</td><td>10 · Figuras 4–7</td><td>Unos 15 segundos por figura</td></tr><tr><td>7</td><td>4:00–4:40</td><td>11–12 · Estadística y CV</td><td>Tabla 3 (significancia) y Tabla 4 (k elegido por CV)</td></tr><tr><td>8</td><td>4:40–5:00</td><td>13 · Demo</td><td>Mover el slider de ventana y mostrar los 8 vecinos</td></tr></table></div>
+<p>0. Configuration / Configuración (0:00–0:20) ANGELA</p>
+<div class="en-line">EN · The whole experiment is controlled from this one cell: the values of k, the target dimension of 15, the classifier and two switches. FAST_MODE reloads the saved results for this demo; set to False, the notebook downloads the dataset and recomputes everything in about 20 minutes. Below are the library versions and the hardware, so the timings can be reproduced.</div>
+<div class="es-line">ES · Todo el experimento se controla desde esta celda: los valores de k, la dimensión 15, el clasificador y dos interruptores. FAST_MODE recarga los resultados guardados para esta demostración; si lo ponemos en False, el notebook descarga el dataset y repite todo en unos 20 minutos. Debajo están las versiones de las librerías y el hardware, para que los tiempos se puedan reproducir.</div>
+<p>1. Swiss roll / Swiss roll (0:20–1:20)</p>
+<div class="en-line">EN · Before the real data, a test with a known answer: the Swiss roll, a rolled-up sheet. The colour is the true position on the sheet. PCA mixes the layers: its unrolling score is 0.22. Isomap with 8 neighbours unrolls it almost perfectly: 0.99. (Move the slider to 3) With k = 3 the graph breaks into 6 pieces. (To 12) With k = 12 it works well. (To 40) With k = 40 shortcuts appear between the layers and the score drops to 0.05. We will see these two failures, a broken graph and shortcuts, again on the real data.</div>
+<div class="es-line">ES · Antes de los datos reales, una prueba con respuesta conocida: el Swiss roll, una hoja enrollada. El color es la posición verdadera sobre la hoja. PCA mezcla las capas: su puntaje de desenrollado es 0.22. Isomap con 8 vecinos la desenrolla casi perfectamente: 0.99. (Mover el slider a 3) Con k = 3 el grafo se rompe en 6 pedazos. (A 12) Con k = 12 está bien. (A 40) Con k = 40 aparecen atajos entre capas y el puntaje cae a 0.05. Estos dos fallos, grafo roto y atajos, los vamos a ver de nuevo en los datos reales.</div>
+<p>2.- 4 . Data and Algorithm 1 / Datos y Algorithm 1 (1:20–2:00)</p>
+<div class="en-line">EN · Here we load the data and check with an assert that no subject is in both sets. This is the run_reducer function, which implements Algorithm 1: it fits the reducer on training data only, transforms the test data, times fit and transform separately, trains the same k-NN and computes accuracy, macro-F1 and trustworthiness. The same function serves PCA, Isomap and LLE.</div>
+<div class="es-line">ES · Aquí cargamos los datos y verificamos con un assert que ningún sujeto esté en ambos grupos. Esta es la función run_reducer, que implementa el Algorithm 1: ajusta el reductor solo con entrenamiento, transforma la prueba, mide el ajuste y la transformación por separado, entrena el mismo k-NN y calcula exactitud, macro-F1 y trustworthiness. La misma función sirve para PCA, Isomap y LLE.</div>
+<p>5. Baseline / Línea base (Sección 5) (2:00–2:20)</p>
+<div class="en-line">EN · Section 5 is our reference point: the same 8-nearest-neighbour classifier on all 561 standardised features, with no reduction. Because we are in FAST_MODE, this cell does not recompute; its numbers appear in Table 1 in a moment. With all the features we reach 90.7% accuracy and a macro-F1 of 0.903, but predicting the 2,947 test windows takes almost 5 seconds. Trustworthiness is 1 by definition, because the space is compared with itself. Every other method is measured against this line.</div>
+<div class="es-line">ES · La sección 5 es nuestro punto de referencia: el mismo clasificador de 8 vecinos sobre las 561 variables estandarizadas, sin ninguna reducción. Como estamos en FAST_MODE, esta celda no recalcula; sus números aparecen en la Tabla 1 en un momento. Con todas las variables logramos 90.7% de exactitud y un macro-F1 de 0.903, pero predecir las 2,947 ventanas de prueba toma casi 5 segundos. La trustworthiness es 1 por definición, porque el espacio se compara consigo mismo. Todos los demás métodos se miden contra esta línea.</div>
+<p>6. PCA (Sección 6) (2:20–2:55)</p>
+<div class="en-line">EN · Section 6 is PCA, our linear baseline, in two settings: the smallest number of components that keeps 90% of the variance, and exactly 15 components, the same size as Isomap and LLE, so that the comparison is fair. Both go through the same run_reducer function. (Scroll to Figure 3) Figure 3 is always recomputed. The cumulative variance rises very fast: 63 of the 561 directions already keep 90% of it, which confirms that many features are redundant. With 15 components we keep only about 74.5%; that missing quarter is the gap the nonlinear methods try to close. PCA is also very cheap: it fits in less than 0.2 seconds, and with 63 dimensions prediction falls from almost 5 seconds to under half a second.</div>
+<div class="es-line">ES · La sección 6 es PCA, nuestra referencia lineal, en dos versiones: el menor número de componentes que conserva el 90% de la varianza, y exactamente 15 componentes, el mismo tamaño que Isomap y LLE, para que la comparación sea justa. Ambas pasan por la misma función run_reducer. (Bajar a la Figura 3) La Figura 3 siempre se recalcula. La varianza acumulada sube muy rápido: 63 de las 561 direcciones ya conservan el 90%, lo que confirma que muchas variables son redundantes. Con 15 componentes conservamos solo cerca del 74.5%; esa cuarta parte que falta es la brecha que los métodos no lineales intentan cerrar. Además, PCA es muy barato: se ajusta en menos de 0.2 segundos, y con 63 dimensiones la predicción baja de casi 5 segundos a menos de medio segundo.</div>
+<p>7.Connectivity / Conectividad (2:00–2:20)</p>
+<div class="en-line">EN · This table checks whether the graph is connected. With k = 5 there are 2 components: 32 walking windows are cut off from the rest. From k = 10 the graph is a single piece. That explains why Isomap with k = 5 performs worse.</div>
+<div class="es-line">ES · Esta tabla revisa si el grafo está conectado. Con k = 5 hay 2 componentes: 32 ventanas de &quot;caminar&quot; quedan aisladas del resto. Desde k = 10 el grafo es una sola pieza. Eso explica por qué Isomap con k = 5 rinde menos.</div>
+<p>8. Isomap and LLE  / Isomap y LLE (3:15–3:50)</p>
+<div class="en-line">EN · Section 8 is the core of the experiment. Isomap and LLE run with exactly the same settings: 15 dimensions, and k equal to 5, 10, 20 and 40. That makes eight configurations; together with the baseline and the two PCA settings, they are the 11 rows of the results table. This is the slowest part of the notebook: Isomap computes the shortest paths between all 7,352 training windows, about 54 million distances. Each Isomap fit takes between 72 and 83 seconds, and each LLE fit between 55 and 60. That is why the results are saved, and here FAST_MODE reloads them in seconds. We silence the warning about the disconnected graph on purpose, because we already measured it in the previous section. (Point to the printed line) Finally, the cell prints the best configuration of each family: Isomap with k = 40 and LLE with k = 20. This is only descriptive; the honest choice of k comes from cross-validation in Section 12.</div>
+<div class="es-line">ES · La sección 8 es el corazón del experimento. Isomap y LLE se ejecutan con exactamente la misma configuración: 15 dimensiones, y k igual a 5, 10, 20 y 40. Son ocho configuraciones; junto con la línea base y las dos versiones de PCA, forman las 11 filas de la tabla de resultados. Es la parte más lenta del notebook: Isomap calcula los caminos más cortos entre las 7,352 ventanas de entrenamiento, unos 54 millones de distancias. Cada ajuste de Isomap toma entre 72 y 83 segundos, y cada ajuste de LLE entre 55 y 60. Por eso los resultados se guardan, y aquí FAST_MODE los recarga en segundos. Silenciamos a propósito la advertencia del grafo desconectado, porque ya la medimos en la sección anterior. (Señalar la línea impresa) Al final, la celda imprime la mejor configuración de cada familia: Isomap con k = 40 y LLE con k = 20. Esto es solo descriptivo; la elección honesta de k viene de la validación cruzada en la sección 12.</div>
+<p>9. Results / Paso 5 · Resultados (2:20–3:00) CESAR</p>
+<div class="en-line">EN · This is the full table with the 11 configurations. With all 561 features we get 90.7% accuracy; PCA with 63 dimensions gives 86.7%. At 15 dimensions, Isomap with k = 40 reaches 85.2%, above PCA at 83.1% and LLE at 80.9%. Table 2 shows that the activity that suffers most from compression is sitting, while laying stays above 0.94.</div>
+<div class="es-line">ES · Esta es la tabla completa con las 11 configuraciones. Con las 561 variables tenemos 90.7% de exactitud; PCA con 63 dimensiones da 86.7%. A 15 dimensiones, Isomap con k = 40 logra 85.2%, por encima de PCA (83.1%) y de LLE (80.9%). En la Tabla 2 se ve que la actividad que más sufre al comprimir es &quot;sentado&quot;, mientras que &quot;echado&quot; se mantiene por encima de 0.94.</div>
+<p>10 · Figures 4–7 / Paso 6 · Figuras 4–7 (3:00–4:00)</p>
+<div class="en-line">EN · Figure 4: in 2-D every method separates dynamic from static activities; Isomap pulls laying apart, LLE collapses into needles, and t-SNE gives the cleanest clusters but cannot place new data. Figure 5: Isomap improves as k grows and overtakes PCA-15D from k = 10; LLE always stays below PCA. Figure 6: each method makes a single dynamic/static mistake, and about half of the errors are sitting versus standing; LLE also confuses walking with walking downstairs. Figure 7: upper-left is best; PCA sits there, while Isomap gains accuracy at 15 dimensions but needs more than a minute to fit.</div>
+<div class="es-line">ES · Figura 4: en 2D todos separan las actividades dinámicas de las estáticas; Isomap separa &quot;echado&quot;, LLE colapsa en &quot;agujas&quot; y t-SNE da los grupos más limpios, pero no puede ubicar datos nuevos. Figura 5: Isomap mejora al crecer k y supera a PCA-15D desde k = 10; LLE queda siempre por debajo de PCA. Figura 6: cada método comete un solo error entre actividades dinámicas y estáticas, y cerca de la mitad de los errores son &quot;sentado&quot; contra &quot;parado&quot;; LLE además confunde caminar con bajar escaleras. Figura 7: arriba a la izquierda es mejor; PCA está ahí, mientras que Isomap gana exactitud a 15 dimensiones pero tarda más de un minuto en ajustarse.</div>
+<p>11 · Statistics and cross-validation / Paso 7 · Estadística y validación cruzada (4:00–4:40)</p>
+<div class="en-line">EN · Are these differences real? Isomap beats PCA-15D by 2.10 points, with a confidence interval that does not cross zero and a McNemar p-value of 0.002. And with cross-validation on the training subjects only, Isomap again chooses k = 40: the conclusion does not depend on looking at the test set.</div>
+<div class="es-line">ES · ¿Son reales estas diferencias? Isomap supera a PCA-15D por 2.10 puntos, con un intervalo de confianza que no cruza cero y McNemar p = 0.002. Y con validación cruzada solo sobre los sujetos de entrenamiento, Isomap vuelve a elegir k = 40: la conclusión no depende de haber mirado el test.</div>
+<p>13 · Demo / Paso 8 · Demo (4:40–5:00)</p>
+<div class="en-line">EN · To finish, a real prediction: window 0, from subject 2, is standing. The Isomap model classifies it correctly, and here are its 8 neighbours: five standing and three sitting, exactly the typical confusion. Angela, back to you.</div>
+<div class="es-line">ES · Para terminar, una predicción real: la ventana 0, del sujeto 2, es &quot;parado&quot;. El modelo con Isomap la clasifica bien, y aquí están sus 8 vecinos: cinco &quot;parado&quot; y tres &quot;sentado&quot;, justo la confusión típica. Angela, te devuelvo la palabra.</div>
+<h2>Block 4 · NELLY — Closing / Cierre (≈ 1:30)</h2>
+<h3>Slide 9 · What we found / Lo que encontramos (≈ 45 s)</h3>
+<div class="en-line">EN · Thank you, Cesar. Let me answer our three questions. The bars show test accuracy on the nine unseen subjects; note that the axis starts at 70%. [Click]</div>
+<p>First question: compressing 561 features into 15 dimensions costs 5.5 percentage points: we keep 85.2% accuracy against 90.7%. [Click]</p>
+<p>Second question: yes, the nonlinear method helps. Isomap beats PCA at the same 15 dimensions by 2.1 points, and the difference is statistically significant, with a McNemar p-value of 0.002. It also beats LLE by 4.3 points, and LLE never beats PCA. [Click]</p>
+<p>Third question: the neighbourhood size matters. With k equal to 5 the graph breaks into two pieces and Isomap loses accuracy; accuracy rises steadily up to k equal to 40, and cross-validation on the training subjects confirms that choice.</p>
+<div class="es-line">ES · Gracias, Cesar. Respondo nuestras tres preguntas. Las barras muestran la exactitud en los nueve sujetos de prueba; noten que el eje empieza en 70%. [Click] Primera pregunta: comprimir 561 variables en 15 dimensiones cuesta 5.5 puntos porcentuales: mantenemos 85.2% de exactitud frente a 90.7%. [Click] Segunda: sí, el método no lineal ayuda. Isomap supera a PCA con las mismas 15 dimensiones por 2.1 puntos, y la diferencia es estadísticamente significativa, con un p-valor de McNemar de 0.002. También supera a LLE por 4.3 puntos, y LLE nunca supera a PCA. [Click] Tercera: el número de vecinos importa. Con k = 5 el grafo se rompe en dos y Isomap pierde exactitud; la exactitud sube hasta k = 40, y la validación cruzada sobre los sujetos de entrenamiento confirma esa elección.</div>
+<h3>Slide 10 · Which representation should you use? / ¿Qué representación usar? (≈ 30 s)</h3>
+<div class="en-line">EN · So, which representation should you use? If you need speed, use PCA keeping 90% of the variance: 63 dimensions, 86.7% accuracy, it reduces in under half a second and k-nearest neighbours predicts about ten times faster than with all the features. If you need very compact data, use Isomap with k equal to 40: only 15 dimensions and the best accuracy at that size, 85.2%, but fitting takes one to two minutes. And t-SNE gives the clearest pictures, but it cannot place new windows, so we use it only to explore, never as input to a classifier. If maximum accuracy is all that matters, keep the 561 features, at the highest cost.</div>
+<div class="es-line">ES · Entonces, ¿qué conviene usar? Si se necesita velocidad, PCA conservando el 90% de la varianza: 63 dimensiones, 86.7% de exactitud, reduce en menos de medio segundo y el k-NN predice unas diez veces más rápido que con todas las variables. Si se necesitan datos muy compactos, Isomap con k = 40: solo 15 dimensiones y la mejor exactitud a ese tamaño, 85.2%, aunque el ajuste toma uno o dos minutos. Y t-SNE da las imágenes más claras, pero no puede ubicar ventanas nuevas, así que lo usamos solo para explorar, nunca como entrada de un clasificador. Si lo único que importa es la máxima exactitud, conviene quedarse con las 561 variables, al mayor costo.</div>
+<h3>Slide 11 · Limitations and future scope / Limitaciones y future scope (≈ 30 s)</h3>
+<div class="en-line">EN · Our study has clear limitations. We used one dataset and one classifier with fixed settings, one target dimension of 15, only nine test subjects, and timings from single runs on one machine. Isomap also needs an N by N matrix, about 0.43 gigabytes for our 7,352 training windows, so it does not scale easily. For future work, we propose to tune the dimension together with k; to use Landmark Isomap or UMAP for larger data; to test other classifiers such as SVM, Random Forest or neural encoders; to repeat the study on other activity datasets such as WISDM; and to repeat the timings on different hardware.</div>
+<div class="es-line">ES · Nuestro estudio tiene limitaciones claras. Usamos un solo dataset y un solo clasificador con parámetros fijos, una sola dimensión final de 15, solo nueve sujetos de prueba, y tiempos medidos en una sola corrida en una máquina. Además, Isomap necesita una matriz de N por N, unos 0.43 gigabytes para nuestras 7,352 ventanas de entrenamiento, así que no escala fácilmente. Como trabajo futuro proponemos ajustar la dimensión junto con k; usar Landmark Isomap o UMAP para datos más grandes; probar otros clasificadores como SVM, Random Forest o codificadores neuronales; repetir el estudio con otros datasets de actividad como WISDM; y repetir las mediciones de tiempo en distintos equipos.</div>
+<h3>Slide 12 · References and questions / Referencias y preguntas (≈ 10 s)</h3>
+<div class="en-line">EN · These are our fifteen references in IEEE style; the complete versions are in the final report. Thank you very much for your attention. We are happy to answer your questions.</div>
+<div class="es-line">ES · Estas son nuestras quince referencias en formato IEEE; las versiones completas están en el informe final. Muchas gracias por su atención. Con gusto respondemos sus preguntas. (Nelly abre la ronda de preguntas.)</div>
+<h2>Likely questions / Preguntas probables</h2>
+<p>Nelly abre la ronda de preguntas y pasa las de código a Cesar y las de matemática a Angela. Las seis primeras también están en la diapositiva oculta de respaldo.</p>
+<p>1 · Why not use t-SNE as classifier input? / ¿Por qué no usar t-SNE como entrada del clasificador? (Angela)</p>
+<div class="en-line">EN · It has no out-of-sample transform: we would have to refit it with the test data, which leaks information.</div>
+<div class="es-line">ES · No tiene transformación para datos nuevos: habría que reajustarlo con los datos de prueba, lo que filtra información.</div>
+<p>2 · Why does k = 5 hurt Isomap? / ¿Por qué k = 5 empeora Isomap? (Cesar)</p>
+<div class="en-line">EN · The graph splits in two, with 32 walking windows isolated, so the missing geodesic distances are patched artificially.</div>
+<div class="es-line">ES · El grafo se parte en dos, con 32 ventanas de caminar aisladas, y las distancias geodésicas que faltan se rellenan artificialmente.</div>
+<p>3 · Why the same classifier for everything? / ¿Por qué el mismo clasificador para todo? (Angela)</p>
+<div class="en-line">EN · So that the differences come only from the representation. k-NN uses distances, so it reflects the geometry directly.</div>
+<div class="es-line">ES · Para que las diferencias vengan solo de la representación. k-NN usa distancias, así que refleja directamente la geometría.</div>
+<p>4 · How did you avoid data leakage? / ¿Cómo evitaron la fuga de datos? (Nelly)</p>
+<div class="en-line">EN · We kept the official split by person, fitted everything on the 21 training subjects only, and grouped the cross-validation by subject.</div>
+<div class="es-line">ES · Mantuvimos la división oficial por persona, ajustamos todo solo con los 21 sujetos de entrenamiento y agrupamos la validación cruzada por sujeto.</div>
+<p>5 · Why does LLE perform worse? / ¿Por qué LLE rinde peor? (Angela)</p>
+<div class="en-line">EN · It keeps only local weights; with 561 noisy features its neighbourhoods are ill-conditioned and the embedding collapses into needles.</div>
+<div class="es-line">ES · Solo conserva pesos locales; con 561 variables ruidosas los vecindarios están mal condicionados y el embedding colapsa en &quot;agujas&quot;.</div>
+<p>6 · Why is PCA-15D more trustworthy but less accurate than Isomap? / ¿Por qué PCA-15D tiene más trustworthiness pero menos exactitud que Isomap? (Angela)</p>
+<div class="en-line">EN · Trustworthiness measures local neighbours; accuracy needs the classes to separate. They are different goals.</div>
+<div class="es-line">ES · La trustworthiness mide vecinos locales; la exactitud necesita que las clases se separen. Son objetivos distintos.</div>
+<p>7 · Why 15 dimensions? / ¿Por qué 15 dimensiones? (Nelly)</p>
+<div class="en-line">EN · It is an extreme compression, 97.3%, that makes the comparison demanding; tuning d together with k is future work.</div>
+<div class="es-line">ES · Es una compresión extrema, del 97.3%, que hace exigente la comparación; ajustar d junto con k es trabajo futuro.</div>
+<p>8 · Why do timings differ between computers? / ¿Por qué los tiempos cambian entre computadoras? (Cesar)</p>
+<div class="en-line">EN · They depend on the hardware, but the ranking of the methods never changes: PCA is far faster, then LLE, then Isomap.</div>
+<div class="es-line">ES · Dependen del hardware, pero el orden de los métodos nunca cambia: PCA es mucho más rápido, luego LLE y luego Isomap.</div>
+<p>9 · What is the complexity of Isomap? / ¿Cuál es la complejidad de Isomap? (Cesar)</p>
+<div class="en-line">EN · Building the k-NN graph is O(N²D), the shortest paths O(N²(k + log N)) and the eigenvectors up to O(N³); memory is O(N²), about 0.43 gigabytes with N = 7,352.</div>
+<div class="es-line">ES · Construir el grafo k-NN es O(N²D), los caminos mínimos O(N²(k + log N)) y los autovectores hasta O(N³); la memoria es O(N²), unos 0.43 GB con N = 7,352.</div>
+<p>10 · Why not use a stronger classifier? / ¿Por qué no usaron un clasificador más fuerte? (Nelly)</p>
+<div class="en-line">EN · Our goal was to isolate the effect of the representation; trying SVM or Random Forest is part of our future scope.</div>
+<div class="es-line">ES · Nuestro objetivo era aislar el efecto de la representación; probar SVM o Random Forest es parte de nuestro future scope.</div>
+    </article>
+    <div class="footer-note">Panel personal de estudio de Nelly · Actualizado automáticamente desde los archivos fuente</div>
+  </main>
+  <script>
+    let scale = parseFloat(localStorage.getItem('panelFontScale') || '1');
+    document.documentElement.style.setProperty('--font-scale', scale);
+    function adjustFont(delta) {
+      scale = delta === 0 ? 1 : Math.min(1.5, Math.max(0.8, +(scale + delta).toFixed(2)));
+      localStorage.setItem('panelFontScale', scale);
+      document.documentElement.style.setProperty('--font-scale', scale);
+    }
+  </script>
+</body>
+</html>

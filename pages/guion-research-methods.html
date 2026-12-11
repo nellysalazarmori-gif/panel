@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Research Methods (Dra. Loveleen Gaur) · Panel de Nelly</title>
+  <style>
+    
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #2952FF;
+  --speech-bg: #EFF6FF;
+  --speech-border: #2952FF;
+  --en-bg: #FEF9C3;
+  --en-border: #EAB308;
+  --es-bg: #F8FAFC;
+  --font-scale: 1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      background: #F1F5F9;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .back-btn:hover { background: #E2E8F0; text-decoration: none; }
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-controls button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .font-controls button:active { background: #E2E8F0; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    .doc-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #EFF6FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .content {
+      font-size: calc(16px * var(--font-scale));
+    }
+    .content h1 { font-size: 1.45em; line-height: 1.25; margin: 0 0 12px; }
+    .content h2 {
+      font-size: 1.2em;
+      line-height: 1.3;
+      color: #1D4ED8;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .content h3 { font-size: 1.05em; margin: 18px 0 8px; color: var(--text); }
+    .content p { margin: 8px 0 12px; }
+    .content ul, .content ol { padding-left: 22px; margin: 8px 0 14px; }
+    .content li { margin-bottom: 6px; }
+    .content hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    .content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    blockquote.speech {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: var(--speech-bg);
+      border-left: 4px solid var(--speech-border);
+      border-radius: 0 12px 12px 0;
+    }
+    blockquote.speech p { margin: 0 0 10px; }
+    blockquote.speech p:last-child { margin-bottom: 0; }
+    .en-line {
+      margin: 12px 0 6px;
+      padding: 13px 16px;
+      background: var(--en-bg);
+      border-left: 4px solid var(--en-border);
+      border-radius: 0 10px 10px 0;
+      font-weight: 500;
+    }
+    .es-line {
+      margin: 0 0 16px;
+      padding: 10px 16px;
+      background: var(--es-bg);
+      border-left: 3px solid #CBD5E1;
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+    .check-item {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0F172A; color: #FFFFFF; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-btn" href="../index.html">← Volver al Panel</a>
+    <div class="font-controls">
+      <button type="button" onclick="adjustFont(-0.1)" aria-label="Reducir texto">A−</button>
+      <button type="button" onclick="adjustFont(0)" aria-label="Tamaño normal">A</button>
+      <button type="button" onclick="adjustFont(0.1)" aria-label="Agrandar texto">A+</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="doc-header">
+      <span class="badge">Deep Tech — UNMSM</span>
+      <h1 style="margin:0;font-size:24px;line-height:1.25;">Research Methods (Dra. Loveleen Gaur)</h1>
+      <div class="doc-meta">9:00 a. m. · Inglés · 5 slides + Backup A1 · Sincronizado: 11/12/2026 06:59 PM Lima</div>
+    </div>
+    <article class="content">
+      <h1>Guion Detallado de Defensa Oral — Research Methods &amp; Scientific Integrity in AI</h1>
+<p><strong>Defensa:</strong> Domingo 13 de diciembre de 2026 · 9:00 a. m. – 12:00 p. m. (Lima) <strong>Docente:</strong> Dr. Loveleen Gaur <strong>Presentadora:</strong> Nelly Victoria Salazar Mori (UNMSM PhD in Deep Tech) <strong>Duración objetivo:</strong> 5 a 6 minutos si sigues la secuencia completa (5 diapositivas + Backup A1 opcional).</p>
+<blockquote class="speech"><p><em>Nota privada de estudio: este archivo está fuera de <code>deliverable/</code> y NO va al repo público ni a Moodle.</em></p></blockquote>
+<hr>
+<h2>Cómo usar este guion (si la Dra. Gaur te deja seguir o si te interrumpe)</h2>
+<ul><li><strong>Si te deja seguir la secuencia:</strong> lee o parafrasea Slide 1 → Slide 2 → Slide 3 → Slide 4 → Slide 5 (≈ 1 minuto por slide).</li><li><strong>Si solo te pide el resumen rápido (2 minutos):</strong> haz <strong>Slide 1 (30 s)</strong> + <strong>Slide 2 (60 s)</strong> + <strong>cierre de Slide 5 (30 s)</strong>, y guarda Slides 3, 4 y Backup A1 para responder sus preguntas.</li><li><strong>Frase comodín si te interrumpe o salta a otra slide:</strong></li></ul>
+<blockquote class="speech"><p><em>&quot;Great question, Dr. Gaur—let me jump directly to Slide [X], where I have that exact evidence.&quot;</em></p></blockquote>
+<ul><li><strong>Tu frase ancla (repítela al abrir o al cerrar):</strong></li></ul>
+<blockquote class="speech"><p><em>&quot;Aggregate performance can conceal domain-specific vulnerabilities.&quot;</em></p></blockquote>
+<hr>
+<h2>SLIDE 1 — Research Snapshot (Two-Line Summary) (~45 segundos)</h2>
+<p><strong>En pantalla:</strong> Título, línea 2 (Dreaddit, protocolo, brecha) y mapa de entregables (D01–D07 + Labs S11–S14). <strong>Objetivo:</strong> Presentarte con calma, dar el titular exacto de tu investigación y mostrar que todo el portafolio es un sistema coherente y auditable.</p>
+<h3>Guion en inglés</h3>
+<blockquote class="speech"><p>&quot;Good morning, Dr. Gaur. My name is Nelly Salazar, and today I present my research portfolio: <strong>Auditing Cross-Domain Robustness and Explanation Faithfulness in Machine Learning Models for Psychological Stress Detection from Text.</strong></p><p>In one sentence, I evaluate whether text classifiers for psychological stress lose predictive performance when transferred to an unseen thematic domain—and whether the faithfulness of their explanations also drops.</p><p>I use the <strong>Dreaddit</strong> dataset by Turcan and McKeown (2019), with 3,553 Reddit text segments across five stress domains. I compare post-level leakage-controlled in-domain baselines against Leave-One-Domain-Out transfer, and pair that with an exploratory ERASER explanation-faithfulness audit.</p><p>Across the bottom of this slide, you can see the full auditable portfolio: Deliverables 1 to 4 cover the research design and a 48-study PRISMA 2020 review; Deliverables 5 and 6 cover the reproducible experiment and my Reviewer&#x27;s Chair self-audit; and Deliverable 7 plus Sessions 11 to 14 cover ethics, governance, and bias auditing.&quot;</p></blockquote>
+<p><em>(Pausa breve de 1 segundo → pasa a Slide 2)</em></p>
+<hr>
+<h2>SLIDE 2 — Structured Abstract (195 Words) (~60–75 segundos)</h2>
+<p><strong>En pantalla:</strong> Tu Abstract completo (195 palabras ≤ 200). <strong>Objetivo:</strong> NO lo leas robóticamente palabra por palabra como un robot; dilo en 4 bloques cortos y claros (Problema → Datos/Método → Hallazgo clave → Cierre). Si te pones nerviosa, sí puedes apoyarte en el texto porque es 100% tuyo y corto.</p>
+<h3>Guion en inglés</h3>
+<blockquote class="speech"><p>&quot;On Slide 2, I summarize the full study in 195 words.</p><p><strong>First, the gap:</strong> in my PRISMA 2020-guided review across four databases, none of the 48 included studies evaluated predictive robustness and explanation faithfulness together when transferring the same stress classifier to an unseen thematic domain.</p><p><strong>Second, the method:</strong> using Dreaddit—3,553 segments from 2,929 posts across Abuse, Anxiety, Financial, PTSD, and Social—I split strictly by <code>post_id</code> to prevent post-level leakage, and compare in-domain performance against Leave-One-Domain-Out transfer across three pipelines: TF-IDF with Logistic Regression, Linear SVM, and a non-linear SVD plus MLP, using 5 to 20 random seeds, tuned baselines, ablations, and sensitivity checks.</p><p><strong>Third, the main finding:</strong> the five-domain average shows no statistically significant drop in this exploratory, low-power test with four degrees of freedom. However, that average conceals a consistent drop in the <strong>Social</strong> domain across all three models—between minus 2.41 and minus 4.49 percentage points in Macro-F1 on identical test segments—driven mainly by false positives, and persisting for the linear models even on high-confidence, deduplicated data.</p><p><strong>Finally, on explainability:</strong> our exploratory ERASER audit suggests stable faithfulness for Logistic Regression—plus 0.004 on 716 texts—versus a drop for SVD plus MLP—minus 0.278 on 120 texts. Because this XAI audit is exploratory, a general faithfulness drop cannot be asserted. Everything—protocol, code, and governance artifacts—is public on GitHub.&quot;</p></blockquote>
+<p><em>(Si te pregunta por la literatura → Slide 3)</em></p>
+<hr>
+<h2>SLIDE 3 — PRISMA 2020 Evidence Synthesis (Deliverable 04) (~55 segundos)</h2>
+<p><strong>En pantalla:</strong> 3 tarjetas a la izquierda (Corpus, Gap, Limitation) + Diagrama de flujo PRISMA 2020 a la derecha. <strong>Objetivo:</strong> Mostrar rigor bibliográfico (4 bases, 48 estudios con DOI, lectura a texto completo de los 3 más cercanos) y honestidad sobre las limitaciones.</p>
+<h3>Guion en inglés</h3>
+<blockquote class="speech"><p>&quot;Moving to Slide 3, here is the PRISMA 2020-guided literature synthesis from Deliverable 4.</p><p>I searched <strong>four databases</strong>: Crossref and Europe PMC initially on November 29, and then expanded to <strong>Scopus and Semantic Scholar</strong> on December 9. In total, 635 records were identified, 568 unique records were screened, and <strong>48 studies</strong> were included—all with verified DOIs—using one uniform operational rule per pillar. Every inclusion, exclusion, and re-screening decision is documented in the screening log and evidence matrix.</p><p>The key gap is clear: <strong>zero of the 48 studies</strong> jointly test predictive robustness and explanation faithfulness when transferring the same stress classifier to a held-out thematic domain. I checked the three closest studies in full text—Talpur et al., Munz et al., and Firmawan &amp; Darnoto (2026): they either use qualitative SHAP without quantitative faithfulness, or train separate models per dataset or task rather than transferring the same classifier.</p><p>Transparently, I disclose the main limitations: this is a single-reviewer mini-review without dual-coder kappa, and the December 9 update records were screened from title and abstract.&quot;</p></blockquote>
+<p><em>(Señala la figura derecha brevemente → pasa a Slide 4)</em></p>
+<hr>
+<h2>SLIDE 4 — Empirical Results &amp; Exploratory XAI Faithfulness (Deliverable 05) (~75–90 segundos)</h2>
+<p><strong>En pantalla:</strong> Izquierda: gráfica In-Domain vs. LODO por dominio. Derecha: gráfica de fidelidad XAI (ERASER). <strong>Objetivo:</strong> Esta es tu diapositiva estrella. Explica primero la gráfica izquierda (rendimiento) y luego la derecha (explicabilidad), manteniendo siempre la prudencia científica.</p>
+<h3>Guion en inglés</h3>
+<blockquote class="speech"><p>&quot;Slide 4 presents the core empirical results from Deliverable 5.</p><p><strong>On the left</strong>, we compare in-domain versus Leave-One-Domain-Out performance. Across all five domains combined, the aggregate paired t-test is not significant—and with only five domains, retrospective power is low, between 0.29 and 0.55, so non-significance does <strong>not</strong> prove equivalence.</p><p>When we look domain by domain—even on the exact same test segments—the <strong>Social</strong> domain drops consistently across all three models: minus 4.49 percentage points for Logistic Regression in 5 out of 5 seeds, minus 4.20 for Linear SVM in 5 out of 5 seeds, and minus 2.41 for SVD plus MLP in 17 out of 20 seeds. Interestingly, <strong>PTSD</strong> actually improves under LODO, contrary to my initial expectation—which I report honestly without changing the hypothesis.</p><p>Crucially, our error-type audit shows that the Social drop is <strong>not</strong> missed stress—in fact, recall goes up—it is <strong>false alarms</strong>: the false-positive rate rises from 0.29 to 0.42 in Logistic Regression, meaning ordinary relationship posts are more frequently flagged as stress. And this drop is not explained by weak baselines—tuning C across 8 values changes Macro-F1 by at most 0.84 points—nor solely by label noise, because on high-confidence deduplicated data, Social drops even further for Logistic Regression.</p><p><strong>On the right</strong>, we look at exploratory XAI faithfulness using ERASER at k = 20% with token occlusion on identical texts. Both explainers beat a 20-permutation random deletion baseline in comprehensiveness on 100% of texts, and on average in sufficiency, both in-domain and under LODO. Under domain shift, Logistic Regression remains stable at plus 0.004 across 716 texts, while SVD plus MLP drops by minus 0.278 across 120 texts. Because this is a single-seed audit and representations differ—TF-IDF versus SVD—I keep this conclusion strictly exploratory.&quot;</p></blockquote>
+<p><em>(Si la Dra. Gaur pregunta: &quot;¿No será que comparaste textos distintos en ID y LODO?&quot; → salta a Backup Slide A1)</em></p>
+<hr>
+<h2>SLIDE 5 — Reproducibility, Governance &amp; Honest Self-Audit (Deliverables 06–07) (~60 segundos)</h2>
+<p><strong>En pantalla:</strong> 3 columnas (Reproducibility D06, Reviewer&#x27;s Chair Self-Audit, Ethics &amp; Governance D07) + recuadro inferior <em>Contribution &amp; Conclusion</em>. <strong>Objetivo:</strong> Cerrar fuerte demostrando madurez doctoral: reproducibilidad verificada, autocrítica sin maquillar limitaciones y gobernanza ética real.</p>
+<h3>Guion en inglés</h3>
+<blockquote class="speech"><p>&quot;Finally, Slide 5 summarizes reproducibility, honest self-auditing, and ethics from Deliverables 6 and 7.</p><p><strong>For reproducibility:</strong> the repository uses pinned dependencies in <code>requirements.txt</code>, relative paths, and a <code>get_data.py</code> script so we never redistribute raw Reddit posts without a stated license. Two clean executions of the notebook produced byte-identical JSON outputs verified by SHA-256.</p><p><strong>For my Reviewer&#x27;s Chair self-audit:</strong> I explicitly disclose three methodological boundaries: low statistical power with five domains, exploratory single-seed XAI where architecture is confounded with representation, and overlapping LODO training sets that make aggregate p-values descriptive rather than confirmatory.</p><p><strong>For ethics and governance:</strong> Deliverable 7 includes a full 7-section Datasheet following Gebru et al. and a 9-section Model Card following Mitchell et al., zero verbatim Reddit quotes, and a strict prohibited-use guardrail against clinical, crisis, or HR deployment. All AI-assisted steps are logged in <code>prompt_log.md</code>.</p><p><strong>To conclude:</strong> my contribution is not a new classifier, but a stricter evaluation protocol. Aggregate performance can conceal domain-specific vulnerabilities, and explanation faithfulness can behave differently across pipelines under domain shift. Both should be audited before any real-world use. Thank you, Dr. Gaur—I am ready for your questions.&quot;</p></blockquote>
+<hr>
+<h2>BACKUP SLIDE A1 — Control on Identical Test Segments (Solo si pregunta) (~35 segundos)</h2>
+<p><strong>Cuándo mostrarla:</strong> Si la Dra. Gaur pregunta <em>&quot;Your in-domain and LODO test sets are different—how do you know the Social drop isn&#x27;t just sample variation?&quot;</em></p>
+<h3>Guion en inglés</h3>
+<blockquote class="speech"><p>&quot;I anticipated that exact concern, Dr. Gaur, and ran a controlled comparison on the <strong>exact same test segments</strong> with nearly identical training sizes—around 2,850 segments in both conditions.</p><p>As you can see in the Social column, the drop persists across every single seed for both linear models—minus 4.49 points for Logistic Regression and minus 4.20 for Linear SVM—and in 17 of 20 seeds for the MLP, where Financial also shows its largest drop at minus 3.19 points. So the vulnerability is not an artifact of comparing different test samples.&quot;</p></blockquote>
+<hr>
+<h2>Mini-guía rápida de números (por si te da un blanco mental)</h2>
+<ul><li><strong>Dataset:</strong> <code>3,553</code> segmentos · <code>2,929</code> posts · <code>10</code> subreddits → <code>5</code> dominios (<code>Abuse, Anxiety, Financial, PTSD, Social</code>).</li><li><strong>PRISMA:</strong> <code>4</code> bases (<code>Crossref, Europe PMC, Scopus, Semantic Scholar</code>) · <code>635</code> identificados → <code>568</code> cribados → <code>48</code> incluidos (<code>100%</code> con DOI) · <strong><code>0/48</code></strong> en la brecha exacta.</li><li><strong>Social (mismos segmentos):</strong> LogReg <code>−4.49 pp</code> (<code>5/5</code>), SVM <code>−4.20 pp</code> (<code>5/5</code>), MLP <code>−2.41 pp</code> (<code>17/20</code>).</li><li><strong>Tipo de error en Social (LogReg):</strong> Recall sube <code>0.74 → 0.81</code>; FPR (falsas alarmas) sube <code>0.29 → 0.42</code>.</li><li><strong>Tuning de <code>C</code>:</strong> 8 valores con <code>GroupKFold</code> → cambio <code>≤ 0.84 pp</code> (baselines no debilitados).</li><li><strong>Datos limpios (sin duplicados + confianza ≥ 0.8):</strong> LogReg Social cae <code>−4.69 pp</code> (solo duplicados <code>−2.41 pp</code>; solo confianza <code>−6.47 pp</code>).</li><li><strong>XAI (ERASER, <code>k = 20%</code>, oclusión en textos idénticos, seed 42):</strong> LogReg <code>+0.004</code> (<code>716</code> textos) vs. SVD+MLP <code>−0.278</code> (<code>120</code> textos). Superan azar en <code>100%</code> en comprehensiveness y en promedio en sufficiency.</li><li><strong>Potencia retrospectiva (<code>df = 4</code>, margen <code>2 pp</code>):</strong> <code>0.29</code> (LogReg), <code>0.40</code> (SVM), <code>0.55</code> (MLP) → baja potencia, no prueba equivalencia.</li></ul>
+    </article>
+    <div class="footer-note">Panel personal de estudio de Nelly · Actualizado automáticamente desde los archivos fuente</div>
+  </main>
+  <script>
+    let scale = parseFloat(localStorage.getItem('panelFontScale') || '1');
+    document.documentElement.style.setProperty('--font-scale', scale);
+    function adjustFont(delta) {
+      scale = delta === 0 ? 1 : Math.min(1.5, Math.max(0.8, +(scale + delta).toFixed(2)));
+      localStorage.setItem('panelFontScale', scale);
+      document.documentElement.style.setProperty('--font-scale', scale);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de Nelly — Accesos Rápidos</title>
+  <style>
+    
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #2952FF;
+  --speech-bg: #EFF6FF;
+  --speech-border: #2952FF;
+  --en-bg: #FEF9C3;
+  --en-border: #EAB308;
+  --es-bg: #F8FAFC;
+  --font-scale: 1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--card-accent, var(--accent));
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--card-accent, var(--accent));
+      margin-bottom: 2px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+    .card-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .link-item:hover {
+      text-decoration: none;
+      background: #EFF6FF;
+      border-color: var(--card-accent, var(--accent));
+      transform: translateY(-1px);
+    }
+    .link-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.3;
+    }
+    .link-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .link-arrow {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--card-accent, var(--accent));
+      flex-shrink: 0;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Panel de Nelly</h1>
+      <p>Accesos directos y guiones sincronizados · Última actualización: 11/12/2026 06:59 PM Lima</p>
+    </header>
+    <main class="grid">
+      
+            <section class="card" style="--card-accent: #2952FF;">
+              <div class="card-head">
+                <div class="card-icon">🎓</div>
+                <div>
+                  <span class="card-badge">Doctorado</span>
+                  <h2>Deep Tech — UNMSM</h2>
+                  <p class="card-sub">Guiones de defensa oral · Domingo 13 de diciembre</p>
+                </div>
+              </div>
+              <div class="link-list">
+                
+                <a class="link-item" href="pages/guion-research-methods.html">
+                  <div class="link-text">
+                    <div class="link-title">Research Methods (Dra. Loveleen Gaur)</div>
+                    <div class="link-meta">9:00 a. m. · Inglés · 5 slides + Backup A1</div>
+                  </div>
+                  <span class="link-arrow">→</span>
+                </a>
+                
+                <a class="link-item" href="pages/guion-ecosistemas.html">
+                  <div class="link-text">
+                    <div class="link-title">Ecosistemas de Innovación (Dr. Luis Rivera)</div>
+                    <div class="link-meta">3:00 p. m. · Español · Defensa oral 5 min (Proteínas + IA)</div>
+                  </div>
+                  <span class="link-arrow">→</span>
+                </a>
+                
+                <a class="link-item" href="pages/guion-geometria-uci-har.html">
+                  <div class="link-text">
+                    <div class="link-title">Geometría / Manifold Learning (Prof. Saurabh Singh)</div>
+                    <div class="link-meta">6:00 p. m. · Bilingüe EN/ES · UCI HAR (Grupo 2)</div>
+                  </div>
+                  <span class="link-arrow">→</span>
+                </a>
+                
+              </div>
+            </section>
+            
+            <section class="card" style="--card-accent: #EA580C;">
+              <div class="card-head">
+                <div class="card-icon">🐥</div>
+                <div>
+                  <span class="card-badge">Acceso directo</span>
+                  <h2>Sofía — Juegos de Patitos</h2>
+                  <p class="card-sub">Cuentos y juegos interactivos Montessori</p>
+                </div>
+              </div>
+              <div class="link-list">
+                
+                <a class="link-item" href="https://nellysalazarmori-gif.github.io/patitos/" target="_blank" rel="noopener">
+                  <div class="link-text">
+                    <div class="link-title">Abrir Juegos de Patitos</div>
+                    <div class="link-meta">4 cuentos-juego en línea para celular o tablet</div>
+                  </div>
+                  <span class="link-arrow">↗</span>
+                </a>
+                
+              </div>
+            </section>
+            
+    </main>
+    <footer>
+      Tip: en iPhone toca <b>Compartir → Añadir a pantalla de inicio</b> para abrirlo como app.
+    </footer>
+  </div>
+</body>
+</html>
