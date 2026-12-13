@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ecosistemas — Guion ampliado · Panel de Nelly</title>
+  <style>
+    
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #2952FF;
+  --speech-bg: #EFF6FF;
+  --speech-border: #2952FF;
+  --en-bg: #FEF9C3;
+  --en-border: #EAB308;
+  --es-bg: #F8FAFC;
+  --font-scale: 1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      background: #F1F5F9;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .back-btn:hover { background: #E2E8F0; text-decoration: none; }
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-controls button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .font-controls button:active { background: #E2E8F0; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    .doc-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #EFF6FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .content {
+      font-size: calc(16px * var(--font-scale));
+    }
+    .content h1 { font-size: 1.45em; line-height: 1.25; margin: 0 0 12px; }
+    .content h2 {
+      font-size: 1.2em;
+      line-height: 1.3;
+      color: #1D4ED8;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .content h3 { font-size: 1.05em; margin: 18px 0 8px; color: var(--text); }
+    .content p { margin: 8px 0 12px; }
+    .content ul, .content ol { padding-left: 22px; margin: 8px 0 14px; }
+    .content li { margin-bottom: 6px; }
+    .content hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    .content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    blockquote.speech {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: var(--speech-bg);
+      border-left: 4px solid var(--speech-border);
+      border-radius: 0 12px 12px 0;
+    }
+    blockquote.speech p { margin: 0 0 10px; }
+    blockquote.speech p:last-child { margin-bottom: 0; }
+    .en-line {
+      margin: 12px 0 6px;
+      padding: 13px 16px;
+      background: var(--en-bg);
+      border-left: 4px solid var(--en-border);
+      border-radius: 0 10px 10px 0;
+      font-weight: 500;
+    }
+    .es-line {
+      margin: 0 0 16px;
+      padding: 10px 16px;
+      background: var(--es-bg);
+      border-left: 3px solid #CBD5E1;
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+    .check-item {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0F172A; color: #FFFFFF; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-btn" href="../index.html">← Volver al Panel</a>
+    <div class="font-controls">
+      <button type="button" onclick="adjustFont(-0.1)" aria-label="Reducir texto">A−</button>
+      <button type="button" onclick="adjustFont(0)" aria-label="Tamaño normal">A</button>
+      <button type="button" onclick="adjustFont(0.1)" aria-label="Agrandar texto">A+</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="doc-header">
+      <span class="badge">Deep Tech — UNMSM</span>
+      <h1 style="margin:0;font-size:24px;line-height:1.25;">Ecosistemas de Innovación — Guion ampliado</h1>
+      <div class="doc-meta">3:00 p. m. · Español · 8 diapositivas · 8–9 min aprox. · 13/12/2026</div>
+    </div>
+    <article class="content">
+<h2>Diapositiva 1. Presentación</h2>
+<p>Buenos días, doctor y compañeros.</p>
+<p>Cuando hablamos de inteligencia artificial, normalmente pensamos en herramientas capaces de generar textos, imágenes o código. Sin embargo, existen aplicaciones que pueden tener un impacto mucho más profundo en nuestra sociedad, como el diseño computacional de proteínas.</p>
+<p>He elegido este tema porque permite ilustrar muy bien algo que considero fundamental en la Ingeniería de Sistemas: que el valor de un sistema no está únicamente en sus componentes, sino también en cómo estos se relacionan entre sí.</p>
+<p>Mi investigación analiza precisamente cómo se articula este ecosistema de innovación para transformar un descubrimiento científico en un producto que pueda llegar a la sociedad.</p>
+<h2>Diapositiva 2. Contexto y problema</h2>
+<p>Durante muchos años, uno de los grandes desafíos científicos ha sido comprender y diseñar las proteínas.</p>
+<p>Actualmente contamos con modelos de inteligencia artificial que han facilitado enormemente este proceso.</p>
+<p>Por ejemplo, AlphaFold2 permite predecir la estructura tridimensional de una proteína a partir de su secuencia de aminoácidos. ProteinMPNN realiza el proceso en sentido contrario: a partir de una estructura, propone posibles secuencias. Y RFdiffusion permite generar nuevas estructuras proteicas.</p>
+<p>Sin embargo, tener una proteína diseñada en una computadora no significa tener un producto listo para comercializar.</p>
+<p>Todavía necesitamos construirla, comprobar que funciona, producirla a gran escala y cumplir los requisitos regulatorios correspondientes.</p>
+<p>Al revisar la literatura, encontré que estos componentes suelen estudiarse por separado, pero que existe una menor atención a cómo las organizaciones los articulan entre sí.</p>
+<p>Esa es la brecha que aborda mi investigación.</p>
+<h2>Diapositiva 3. Ciclo DBTL y delimitación</h2>
+<p>Para entender la relación entre la inteligencia artificial y la experimentación física, debemos conocer el ciclo DBTL.</p>
+<p>Este ciclo tiene cuatro etapas.</p>
+<p>La primera es Design, donde diseñamos la proteína computacionalmente.</p>
+<p>La segunda es Build, donde llevamos ese diseño al mundo físico mediante el laboratorio.</p>
+<p>La tercera es Test, donde comprobamos si la proteína tiene las propiedades que esperábamos.</p>
+<p>Y finalmente está Learn, donde utilizamos los resultados, tanto exitosos como fallidos, para mejorar los siguientes diseños.</p>
+<p>Es un ciclo de aprendizaje continuo que conecta el mundo digital con el físico.</p>
+<p>También es importante delimitar el alcance de mi investigación. No estoy estudiando la producción de proteínas conocidas mediante biotecnología tradicional o fermentación de precisión, sino principalmente el diseño de nuevas proteínas o la optimización de las existentes mediante inteligencia artificial.</p>
+<h2>Diapositiva 4. Ecosistema de innovación e hipótesis</h2>
+<p>Para representar este ecosistema, he tomado como punto de partida el modelo de la Triple Hélice, que relaciona a la universidad, la empresa y el Estado.</p>
+<p>Sin embargo, en el contexto de las tecnologías Deep Tech, considero importante incorporar otros intermediarios.</p>
+<p>Por ejemplo, las oficinas de transferencia tecnológica, que ayudan a llevar los descubrimientos universitarios hacia la industria; las biofoundries, que permiten automatizar experimentos de laboratorio; y las CDMO, que facilitan el desarrollo y la fabricación industrial por contrato.</p>
+<p>En este ecosistema identifico cinco flujos fundamentales: conocimiento, datos experimentales, propiedad intelectual, financiamiento e infraestructura.</p>
+<p>A partir de ello, planteo mi hipótesis.</p>
+<p>A medida que la inteligencia artificial facilita el diseño computacional de proteínas, los principales cuellos de botella para su industrialización tienden a desplazarse hacia la validación experimental, la manufactura y la regulación.</p>
+<p>Pongamos un ejemplo muy sencillo: si tenemos un modelo capaz de diseñar un millón de proteínas al día, pero nuestro laboratorio solamente puede probar cien, seguir mejorando el modelo no necesariamente mejorará el rendimiento del sistema completo.</p>
+<h2>Diapositiva 5. Estudio de casos múltiples</h2>
+<p>Para analizar esta hipótesis, he realizado un estudio documental comparativo de tres organizaciones que representan distintas configuraciones del ecosistema.</p>
+<p><strong>La primera es el Institute for Protein Design</strong>, de la Universidad de Washington.</p>
+<p>Este centro genera conocimiento científico, publica herramientas abiertas y facilita la creación de empresas mediante su oficina de transferencia tecnológica, UW CoMotion.</p>
+<p>Un ejemplo es Icosavax, una empresa surgida de la universidad que fue adquirida por AstraZeneca por un importe potencial de hasta 1.100 millones de dólares.</p>
+<p>Este caso ilustra cómo el conocimiento académico puede adquirir valor industrial mediante mecanismos de transferencia tecnológica.</p>
+<p><strong>La segunda organización es Cradle Bio.</strong></p>
+<p>Se trata de una empresa que comercializa software de inteligencia artificial para el diseño y la optimización de proteínas.</p>
+<p>Lo interesante es que, siendo una empresa tecnológica, también ha invertido en su propio laboratorio experimental para generar datos y mejorar sus modelos.</p>
+<p>Esto pone de manifiesto la importancia de conectar el diseño computacional con la experimentación física.</p>
+<p><strong>La tercera organización es Arzeda.</strong></p>
+<p>Esta empresa diseña proteínas y enzimas, pero adopta una estrategia diferente para llegar al mercado: establece alianzas con grandes empresas que ya cuentan con capacidades industriales.</p>
+<p>Dos ejemplos son su colaboración con Unilever para desarrollar enzimas destinadas a detergentes y su acuerdo de licenciamiento con MANE.</p>
+<p>Esta estrategia permite reducir la necesidad de construir grandes instalaciones propias.</p>
+<p>Para realizar la comparación, he utilizado seis dimensiones de análisis y he consultado fuentes como registros de patentes, ensayos clínicos y documentación regulatoria.</p>
+<p>Los resultados obtenidos son consistentes de manera preliminar con mi hipótesis, aunque no permiten generalizarla a todo el sector.</p>
+<h2>Diapositiva 6. Propuesta de transferencia tecnológica</h2>
+<p>A partir de estos casos, he elaborado una propuesta de transferencia tecnológica adaptable a la realidad peruana y, particularmente, a la Universidad Nacional Mayor de San Marcos.</p>
+<p>La propuesta tiene tres componentes.</p>
+<p>El primero es una estrategia dual de propiedad intelectual: compartir herramientas y conocimiento científico para acelerar la investigación, pero proteger aquellas invenciones específicas que puedan tener valor industrial.</p>
+<p>El segundo consiste en aprovechar laboratorios e infraestructura experimental compartida, en lugar de realizar grandes inversiones antes de comprobar la viabilidad de la tecnología.</p>
+<p>Y el tercero propone establecer alianzas con empresas que ya dispongan de capacidad de fabricación y experiencia regulatoria.</p>
+<p>En el Perú, no necesariamente tenemos que reproducir toda la infraestructura de los países más desarrollados.</p>
+<p>Podemos aprovechar nuestras capacidades en Ingeniería de Sistemas, inteligencia artificial y ciencias biológicas, articulándolas con las oficinas de transferencia tecnológica, los fondos de investigación y los socios industriales nacionales o internacionales.</p>
+<h2>Diapositiva 7. Plan de divulgación científica</h2>
+<p>Otro aspecto fundamental de la investigación es cómo comunicamos sus resultados.</p>
+<p>He planteado tres niveles de comunicación.</p>
+<p>El primero está dirigido a la comunidad científica. Aquí interesa que otros investigadores puedan verificar y reproducir el estudio. Para ello, propongo publicar la metodología y los datos del análisis en un repositorio científico como Zenodo, siguiendo los principios FAIR.</p>
+<p>El segundo nivel está dirigido a empresas, inversores y oficinas de transferencia tecnológica. En este caso, interesa comunicar las oportunidades, los riesgos y el nivel de madurez de las tecnologías.</p>
+<p>Finalmente, el tercer nivel está dirigido a la ciudadanía y los reguladores. Aquí debemos utilizar un lenguaje comprensible, explicando tanto los beneficios como las limitaciones de la tecnología, sin generar falsas expectativas.</p>
+<p>Considero que comunicar adecuadamente también forma parte del proceso de innovación.</p>
+<h2>Diapositiva 8. Conclusión</h2>
+<p>Como conclusión, me gustaría volver a la idea inicial de la Ingeniería de Sistemas.</p>
+<p>Desde mis primeros ciclos de formación universitaria, aprendí que un sistema es un conjunto de elementos interrelacionados y que el todo es mayor que la suma de sus partes.</p>
+<p>Esta investigación busca ilustrar precisamente ese principio.</p>
+<p>Podemos tener excelentes algoritmos, investigadores brillantes y grandes descubrimientos científicos, pero, si estos componentes no están adecuadamente conectados con la experimentación, la industria, el financiamiento y la regulación, difícilmente conseguiremos generar todo su impacto potencial.</p>
+<p><strong>Por tanto, la ventaja competitiva en Deep Tech no está únicamente en desarrollar el mejor modelo de inteligencia artificial, sino en diseñar un ecosistema capaz de transformar el conocimiento científico en valor para la sociedad.</strong></p>
+<p>Muchas gracias.</p></article>
+    <div class="footer-note">Panel personal de estudio de Nelly · Actualizado automáticamente desde los archivos fuente</div>
+  </main>
+  <script>
+    let scale = parseFloat(localStorage.getItem('panelFontScale') || '1');
+    document.documentElement.style.setProperty('--font-scale', scale);
+    function adjustFont(delta) {
+      scale = delta === 0 ? 1 : Math.min(1.5, Math.max(0.8, +(scale + delta).toFixed(2)));
+      localStorage.setItem('panelFontScale', scale);
+      document.documentElement.style.setProperty('--font-scale', scale);
+    }
+  </script>
+</body>
+</html>
