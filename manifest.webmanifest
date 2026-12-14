@@ -3,7 +3,7 @@
   "short_name": "Panel Nelly",
   "start_url": "/panel/",
   "display": "standalone",
-  "background_color": "#0F172A",
+  "background_color": "#FFFFFF",
   "theme_color": "#0F172A",
   "icons": [
     {
