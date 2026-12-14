@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Guion Oral — HPC Assignment VI (Grupo 03)</title>
+  <style>
+    :root { --bg:#F8FAFC; --card:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E2E8F0; --en:#FEF9C3; --en-b:#EAB308; --es:#EFF6FF; --es-b:#2563EB; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .top { position:sticky; top:0; background:#0F172A; color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; z-index:10; }
+    .top a { color:#93C5FD; text-decoration:none; font-weight:600; font-size:14px; }
+    .top span { font-size:14px; font-weight:700; }
+    .wrap { max-width:780px; margin:0 auto; padding:20px 16px 60px; }
+    .intro { background:#EFF6FF; border-left:4px solid #2563EB; padding:12px 14px; border-radius:8px; margin-bottom:18px; font-size:14px; }
+    .slide { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:16px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+    .slide h2 { margin:0 0 10px; font-size:17px; color:#1E3A8A; }
+    .en { background:var(--en); border-left:4px solid var(--en-b); padding:10px 12px; border-radius:6px; margin-bottom:10px; font-size:14.5px; }
+    .es { background:var(--es); border-left:4px solid var(--es-b); padding:10px 12px; border-radius:6px; font-size:14px; color:#1E293B; }
+    .lbl { display:block; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; margin-bottom:4px; color:var(--muted); }
+    .qa { background:#F0FDF4; border:1px solid #BBF7D0; border-radius:14px; padding:16px 18px; margin-top:22px; }
+    .qa h2 { margin:0 0 10px; font-size:17px; color:#166534; }
+    .qa p { margin:0 0 10px; font-size:14px; }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <a href="../index.html">← Panel</a>
+    <span>Guion Oral · HPC Assignment VI</span>
+  </nav>
+  <main class="wrap">
+    <div class="intro">
+      <strong>Guía rápida (5–7 minutos total · 12 slides):</strong> Cada lámina tiene tu texto hablado en <strong>inglés claro y natural</strong> (amarillo) y la <strong>idea clave en español fácil</strong> (azul) para que entiendas perfecto qué hiciste sin memorizar de memoria.
+    </div>
+
+    <section class="slide">
+      <h2>Slide 1 — Portada</h2>
+      <div class="en"><span class="lbl">English (para decir)</span>"Good evening Professor. We are Group 03, and today we present our end-to-end distributed AI pipeline for training, optimizing, compressing, and deploying a BERT Transformer model."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Presentación del Grupo 03: diseñamos, entrenamos, comprimimos y optimizamos un modelo BERT de principio a fin.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 2 — Research Problem &amp; Motivation</h2>
+      <div class="en"><span class="lbl">English</span>"Transformer models like BERT face three real system bottlenecks: high GPU memory during training, fault-tolerance risks on shared clusters, and heavy latency at deployment — our FP32 BERT takes 417 MB and 222 milliseconds per sample on CPU. Our goal is to solve all three in one unified pipeline on GLUE SST-2."</div>
+      <div class="es"><span class="lbl">Idea en español</span>BERT tiene 3 cuellos de botella: mucha memoria VRAM al entrenar, riesgo de cortes en clústeres y lentitud al desplegarlo (417 MB y 222 ms en CPU). Nuestro pipeline ataca los tres juntos.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 3 — Pipeline Architecture</h2>
+      <div class="en"><span class="lbl">English</span>"Here is our unified architecture: SLURM orchestrates multi-node GPU training with automatic preemption recovery; DeepSpeed ZeRO-2 and Pipeline Parallelism handle distributed memory; AMP FP16, gradient accumulation, and activation checkpointing optimize single-GPU VRAM; MLflow tracks every metric; atomic checkpoints guarantee fault tolerance; and finally four compression methods feed our Pareto deployment selector."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Recorrido de izquierda a derecha del diagrama: SLURM (orquestación) → entrenamiento distribuido (ZeRO-2 + AMP) → MLflow y Checkpoints (abajo) → Compresión → Selección Pareto.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 4 — Design Decisions</h2>
+      <div class="en"><span class="lbl">English</span>"Each technique targets a specific bottleneck. We chose DeepSpeed ZeRO Stage 2 over Stage 3 because sharding optimizer states and gradients gives major memory savings without Stage 3's extra parameter communication overhead on BERT-scale models. We also pair AMP FP16 for Tensor-Core speed with atomic checkpoints saving optimizer, scheduler, scaler, and RNG states."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Elegimos ZeRO-2 (reparte optimizador y gradientes sin la comunicación extra de ZeRO-3), AMP FP16 para velocidad y checkpoints completos para recuperar exacto.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 5 — Implementation &amp; Setup</h2>
+      <div class="en"><span class="lbl">English</span>"Our working prototype ran on Google Colab with an NVIDIA Tesla T4 GPU, PyTorch 2.14, CUDA 13, Transformers 5.24, and MLflow 3.18 with seed 42. We fine-tuned bert-base-uncased on 2,000 GLUE SST-2 training samples and evaluated every model on the exact same 500 validation samples, reaching 89.40% validation accuracy. Real T4 measurements are strictly separated from simulated multi-GPU scaling."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Entorno real: Colab Tesla T4, GLUE SST-2 (2,000 train / 500 val), BERT base llegó a 89.40% de precisión. Separamos estrictamente mediciones reales de simulaciones multi-GPU.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 6 — GPU Memory Ablation (Real T4)</h2>
+      <div class="en"><span class="lbl">English</span>"Holding effective batch size at 32 over 20 timed steps, FP32 baseline uses 3,823 MB. Adding AMP FP16 cuts memory by 19.3% and delivers a 3.04x speedup, jumping from 57 to 174.6 samples per second. Adding gradient accumulation cuts memory by 39.1%, and adding activation checkpointing reaches 44.7% VRAM reduction — down to 2,115 MB — with the expected 30% recomputation trade-off."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Resultados reales de ablación: AMP da el mejor salto de velocidad (3.04× más rápido); GradAccum baja VRAM −39.1%; Activation Checkpointing baja VRAM hasta −44.7% (pero es 30% más lento porque recalcula activaciones).</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 7 — Scalability Simulation &amp; Checkpoint Parity</h2>
+      <div class="en"><span class="lbl">English</span>"For fault tolerance on our T4, we interrupted training after Epoch 1, reloaded the atomic checkpoint, and completed Epoch 2 — achieving bit-exact parity with 0.0000 loss difference and identical 89.40% accuracy. For multi-GPU scalability, our analytical simulation shows that using 16 or more micro-batches cuts 4-stage pipeline bubbles to 15.8%, and ZeRO-2 cuts 8-GPU BERT-large memory from 4.99 GB down to 1.17 GB per GPU."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Checkpoint/Restart real: paridad exacta (Δ0.0000 de pérdida!). Simulación multi-GPU: subir micro-batches baja la burbuja del pipeline; ZeRO-2 reduce memoria de 4.99 GB a 1.17 GB por GPU.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 8 — Model Compression Results (6 Configs)</h2>
+      <div class="en"><span class="lbl">English</span>"We compared six models on the same 500 SST-2 validation samples. FP16 quantization halves disk size to 208.9 MB and runs 4.18x faster on GPU at 1.59 ms per sample with zero accuracy loss — 89.40% and 100% agreement. INT8 dynamic quantization shrinks size 2.41x to 173 MB with 88.20% accuracy. Structured layer pruning removes 25% of layers but drops accuracy to 85%. Knowledge distillation with DistilBERT reaches 85.8%, and combining DistilBERT plus INT8 achieves 3.16x smaller size at 132 MB and 2.54x faster CPU inference."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Comparamos 6 versiones: FP16 en GPU es 4.18× más rápido sin perder ni 0.01% de precisión; INT8 en CPU reduce tamaño 2.41× con 88.2%; Pruning 25% baja a 85%; DistilBERT + INT8 logra el menor tamaño (132 MB, 3.16×) y 2.54× más velocidad en CPU.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 9 &amp; 10 — Pareto Front &amp; Deployment Recommendation</h2>
+      <div class="en"><span class="lbl">English</span>"Plotting accuracy against model size and CPU latency reveals the non-dominated Pareto frontier. Based on experimental evidence, our deployment recommendation is clear: for GPU cloud serving, FP16 BERT strictly dominates every GPU candidate. For CPU deployment, INT8 BERT is optimal when accuracy is critical at 88.2%, while DistilBERT plus INT8 is the optimal choice for low-latency edge devices at 87.4 ms and 132 MB. Standalone pruning and FP32 DistilBERT are strictly dominated."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Frontera de Pareto = los modelos que nadie supera en ambas métricas a la vez. Ganador GPU: FP16. Ganadores CPU: INT8 (si importa precisión) y DistilBERT+INT8 (si importa peso y velocidad).</div>
+    </section>
+
+    <section class="slide">
+      <h2>Slide 11 &amp; 12 — Limitations, Future Work &amp; Conclusion</h2>
+      <div class="en"><span class="lbl">English</span>"Our main limitation is single-GPU hardware in Colab, which is why multi-GPU ZeRO and pipeline scaling are transparently reported as analytical simulations. For future work, we plan to run our SLURM and ZeRO-2 configs on physical multi-GPU clusters and apply Quantization-Aware Training to close the small INT8 gap. In conclusion, co-designing training optimization with Pareto-guided compression delivers reproducible, measurable efficiency gains. Thank you, we are happy to answer questions."</div>
+      <div class="es"><span class="lbl">Idea en español</span>Limitación honesta: 1 sola GPU en Colab (por eso multi-GPU es simulación analítica). Futuro: correr el script SLURM en clúster real y aplicar QAT. Cierre agradeciendo preguntas.</div>
+    </section>
+
+    <section class="qa">
+      <h2>Preguntas rápidas posibles del panel (Q&amp;A)</h2>
+      <p><strong>1. ¿Por qué ZeRO-2 y no ZeRO-3?</strong><br>
+      <em>"For BERT-base and BERT-large, ZeRO-2 already shards optimizer states and gradients (14Ψ/N) while avoiding ZeRO-3's extra parameter AllGather communication at every forward and backward pass."</em></p>
+      <p><strong>2. ¿Por qué Activation Checkpointing fue más lento?</strong><br>
+      <em>"Because it discards intermediate activations during forward pass and recomputes them during backward pass — trading ~30% extra compute time for 44.7% lower peak VRAM."</em></p>
+      <p><strong>3. ¿Por qué FP16 no perdió nada de precisión?</strong><br>
+      <em>"BERT's classification logits are well-conditioned in half precision, so FP16 Tensor Cores delivered a 4.18x GPU speedup with 100% prediction agreement against FP32."</em></p>
+    </section>
+  </main>
+</body>
+</html>
