@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Biologizaciones — Compendio</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --bio-bg: #ECFDF5;
+      --bio-border: #10B981;
+      --bio-text: #065F46;
+      --bne-bg: #EEF2FF;
+      --bne-border: #6366F1;
+      --bne-text: #3730A3;
+      --req-bg: #FFFBEB;
+      --req-border: #D97706;
+      --req-text: #92400E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top {
+      position: sticky;
+      top: 0;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .top a {
+      color: #93C5FD;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .top span {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+    .header {
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .index-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+    }
+    .chip-soon {
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1px dashed #CBD5E1;
+      cursor: default;
+    }
+    .entry {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .entry-head h2 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -0.015em;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F0FDF4;
+      color: #166534;
+      border: 1px solid #BBF7D0;
+    }
+    .tldr {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .tab.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .lens {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border-left: 4px solid transparent;
+    }
+    .lens h3 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lens p {
+      margin: 0 0 10px;
+      font-size: 14.2px;
+    }
+    .lens ul, .lens ol {
+      margin: 0 0 10px;
+      padding-left: 20px;
+      font-size: 14.2px;
+    }
+    .lens li {
+      margin-bottom: 7px;
+    }
+    .lens-bio {
+      background: var(--bio-bg);
+      border-left-color: var(--bio-border);
+    }
+    .lens-bio h3 { color: var(--bio-text); }
+    .lens-bne {
+      background: var(--bne-bg);
+      border-left-color: var(--bne-border);
+    }
+    .lens-bne h3 { color: var(--bne-text); }
+    .lens-req {
+      background: var(--req-bg);
+      border-left-color: var(--req-border);
+    }
+    .lens-req h3 { color: var(--req-text); }
+    .subbox {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      font-size: 13.8px;
+    }
+    .subbox strong.lbl {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .citation {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+    .note {
+      background: #F1F5F9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 20px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <a href="../index.html">← Panel</a>
+    <span>🧬 Biologizaciones · Compendio</span>
+  </nav>
+
+  <main class="wrap">
+    <header class="header">
+      <h1>Compendio de Biologizaciones</h1>
+      <p>Fichas de estudio que integran <strong>biología celular</strong>, <strong>Bioneuroemoción / 5 Leyes de Hamer</strong> y el enfoque de <strong>Manuel Requena</strong>.</p>
+    </header>
+
+    <div class="index-bar" aria-label="Índice del compendio">
+      <a class="chip" href="#gripe">🤧 Gripe</a>
+      <span class="chip chip-soon">+ Próximas fichas…</span>
+    </div>
+
+    <article class="entry" id="gripe">
+      <div class="entry-head">
+        <h2>🤧 Gripe (Virus respiratorios)</h2>
+        <span class="tag">Ficha #01 · Sistema Respiratorio</span>
+      </div>
+
+      <div class="tldr">
+        <strong>En resumen:</strong> A nivel celular, los síntomas no los causa el virus por sí solo, sino tu <strong>sistema inmune desplegando defensa y reparación</strong> (citoquinas, inflamación y ahorro de energía). Desde la Bioneuroemoción y Manuel Requena, suele aparecer <strong>al soltar una tensión acumulada</strong>, como un freno biológico que invita a respetar tus límites y descansar sin culpa.
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtrar enfoques">
+        <button class="tab active" data-filter="all" onclick="setFilter('all', this)">Ver las 3 miradas</button>
+        <button class="tab" data-filter="bio" onclick="setFilter('bio', this)">🔬 Biología celular</button>
+        <button class="tab" data-filter="bne" onclick="setFilter('bne', this)">🧠 Bioneuroemoción / Hamer</button>
+        <button class="tab" data-filter="req" onclick="setFilter('req', this)">📖 Manuel Requena</button>
+      </div>
+
+      <!-- 1. BIOLOGÍA CELULAR -->
+      <section class="lens lens-bio" data-lens="bio">
+        <h3>🔬 1. Mirada Biológica / Celular (con lupa)</h3>
+        <p>Cuando un virus respiratorio (influenza, rinovirus, etc.) entra por nariz o garganta, ocurre una secuencia muy precisa:</p>
+        <ol>
+          <li><strong>Secuestro de la fábrica celular:</strong> El virus no puede multiplicarse solo. Se acopla a receptores de las células epiteliales de nariz y garganta, inyecta su material genético (ARN) y usa los ribosomas de la propia célula como «impresora» para fabricar miles de copias.</li>
+          <li><strong>Alarma química (Interferones):</strong> Antes de morir, las células infectadas liberan <em>interferones</em>, moléculas mensajeras que avisan a las células vecinas para que cierren compuertas y reduzcan su síntesis de proteínas, frenando la propagación.</li>
+          <li><strong>Respuesta inmune innata (la causa real de casi todos los síntomas):</strong> Acuden macrófagos y neutrófilos y liberan <strong>citoquinas</strong> inflamatorias. Lo que sientes es tu cuerpo trabajando activamente:
+            <ul>
+              <li><strong>Congestión y mucosidad:</strong> Los vasos sanguíneos de la mucosa se dilatan para traer más células de defensa; el moco atrapa y arrastra partículas virales y restos celulares.</li>
+              <li><strong>Dolor de garganta:</strong> Inflamación local y renovación del epitelio irritado.</li>
+              <li><strong>Fiebre:</strong> El hipotálamo sube la temperatura corporal para dificultar la replicación viral y acelerar la actividad de los glóbulos blancos.</li>
+              <li><strong>Cansancio y malestar (<em>sickness behavior</em>):</strong> Las citoquinas envían una señal directa al cerebro para bajar el ritmo y redirigir toda la energía metabólica hacia la defensa y la reparación.</li>
+            </ul>
+          </li>
+          <li><strong>Inmunidad adaptativa (equipo de precisión):</strong> Células dendríticas llevan fragmentos del virus (antígenos) a los ganglios linfáticos. Allí se activan <strong>linfocitos T CD8+</strong> (eliminan células infectadas) y <strong>linfocitos B</strong> (fabrican anticuerpos específicos que neutralizan el virus libre).</li>
+          <li><strong>Limpieza y memoria inmunológica:</strong> Una vez controlado el virus, los macrófagos limpian el tejido y quedan células de memoria listas para responder mucho más rápido en un futuro contacto.</li>
+        </ol>
+        <div class="subbox">
+          <strong class="lbl">¿Por qué suele aparecer justo cuando descansas? (Efecto «bajón» / Let-down effect)</strong>
+          Durante días de estrés sostenido, el cuerpo mantiene alto el <strong>cortisol</strong> (hormona que te mantiene en alerta y, a la vez, frena parcialmente la respuesta inflamatoria). Cuando el estrés baja de golpe, cae el cortisol y el sistema inmune «despierta» con toda su intensidad para limpiar y reparar — ahí es cuando aparecen de golpe la congestión, el cansancio y el malestar.
+        </div>
+      </section>
+
+      <!-- 2. BIONEUROEMOCIÓN Y 5 LEYES DE HAMER -->
+      <section class="lens lens-bne" data-lens="bne">
+        <h3>🧠 2. Mirada Bioneuroemoción y 5 Leyes de Hamer</h3>
+        <p>Desde el modelo de las 5 Leyes Biológicas (Hamer) y la Bioneuroemoción, los cuadros gripales involucran principalmente tejidos del <strong>Ectodermo</strong>, controlados por la <strong>Corteza Cerebral</strong> (área vinculada a relaciones, límites y territorio):</p>
+        <ul>
+          <li><strong>Fase activa (simpaticotonía — en tensión):</strong> Mientras persiste una alerta o incomodidad en el entorno, el cuerpo permanece en modo alerta y se producen microulceraciones imperceptibles en las mucosas respiratorias (sentido biológico: ensanchar el paso del aire y «oler/percibir» mejor el peligro). En esta etapa casi no hay síntomas.</li>
+          <li><strong>Fase de reparación (vagotonía — cuando aparecen los síntomas):</strong> Cuando la tensión se resuelve, baja la presión o finalmente se «comprueba» lo que se sospechaba, el organismo pasa a reparación con edema, mucosidad, inflamación y necesidad intensa de reposo.</li>
+        </ul>
+        <div class="subbox">
+          <strong class="lbl">Lectura simbólica por zona</strong>
+          <ul>
+            <li><strong>Nariz / congestión nasal:</strong> Conflicto de <em>«esto me huele mal»</em>, alerta territorial o percepción de algo/alguien invasivo o poco confiable en el espacio propio.</li>
+            <li><strong>Garganta / faringe:</strong> Palabra tragada (algo que no se dijo o costó expresar) o situación difícil de «tragar» y aceptar.</li>
+            <li><strong>Cansancio profundo:</strong> Freno biológico de protección que obliga a detenerse, tomar distancia del entorno y recuperar energía propia.</li>
+          </ul>
+        </div>
+        <div class="subbox">
+          <strong class="lbl">La metáfora de «actualización del sistema»</strong>
+          En enfoques integrativos suele describirse la gripe como un reinicio o actualización: el organismo descarga tensión acumulada, obliga a pausar el piloto automático y recalibra el cuerpo para una etapa distinta. (Es una metáfora reflexiva, no un diagnóstico médico.)
+        </div>
+      </section>
+
+      <!-- 3. MANUEL REQUENA -->
+      <section class="lens lens-req" data-lens="req">
+        <h3>📖 3. Enfoque de Manuel Requena</h3>
+        <p>Síntesis de los puntos clave de la ficha de <strong>Gripe</strong> (sección <em>Enfermedades Víricas</em>):</p>
+        <ul>
+          <li><strong>Significado central:</strong> Aparece tras un periodo de tensión sostenida hasta el agotamiento, por exigirse por encima de los propios límites o sentirse ahogada en un entorno laboral o en una relación cercana. Suele manifestarse <em>al liberarse</em> la tensión acumulada (conviene revisar qué ocurrió en los días previos).</li>
+          <li><strong>Tu verdadero deseo detrás del síntoma:</strong> Respetar tus límites humanos, concederte descanso antes de llegar al colapso y cambiar de actitud frente a aquello que te incomoda en lugar de soportarlo en silencio.</li>
+          <li><strong>Lectura por síntoma específico:</strong>
+            <ul>
+              <li><strong>Dolor de cabeza:</strong> Esforzarse en ser quien no eres o intentar agradar por encima de tus propias necesidades.</li>
+              <li><strong>Fatiga / debilidad:</strong> Dudar de tu capacidad o sostener obligaciones que en realidad no deseas hacer.</li>
+              <li><strong>Fiebre:</strong> Enfado o rabia acumulada por exigirte demasiado sin expresarlo.</li>
+            </ul>
+          </li>
+          <li><strong>Dinámica emocional a observar:</strong> Miedo a poner límites claros o caer en la idea de «no tengo alternativa» (actitud de víctima). La invitación es recordar tu libertad para elegir y comunicar con claridad lo que necesitas.</li>
+        </ul>
+        <div class="subbox">
+          <strong class="lbl">Preguntas de autoindagación y acciones prácticas</strong>
+          <ul>
+            <li>¿Dónde me estuve exigiendo más allá de mis límites en los últimos días?</li>
+            <li>¿Qué incomodidad o enfado estuve aguantando sin ponerle palabras?</li>
+            <li><strong>Acción:</strong> Darse permiso real de descansar sin culpa, expresar necesidades y límites con serenidad, y pasar del «tengo que» al «elijo».</li>
+          </ul>
+        </div>
+        <p class="citation">Referencia consultada: Manuel Requena, <em>Los mensajes de tu cuerpo — Volumen 1</em> (Sección 6.10, Enfermedades Víricas: Gripe).</p>
+      </section>
+    </article>
+
+    <div class="note">
+      <strong>Nota de criterio:</strong> Este compendio combina fisiología médica con marcos simbólicos y emocionales para estudio y autoconocimiento. No sustituye valoración médica si aparecen signos de alarma (fiebre alta persistente, dificultad para respirar o empeoramiento progresivo).
+    </div>
+  </main>
+
+  <script>
+    function setFilter(mode, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.lens').forEach(sec => {
+        if (mode === 'all' || sec.dataset.lens === mode) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

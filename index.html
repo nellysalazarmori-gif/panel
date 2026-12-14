@@ -91,6 +91,10 @@
       background: #DBEAFE;
       color: #1E3A8A;
     }
+    .badge-bio {
+      background: #D1FAE5;
+      color: #065F46;
+    }
     .card h2 {
       margin: 0;
       font-size: 19px;
@@ -138,6 +142,12 @@
       border: 1px solid #BFDBFE;
     }
     .btn-hpc:hover { background: #DBEAFE; }
+    .btn-bio {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .btn-bio:hover { background: #D1FAE5; }
     .footer {
       margin-top: 34px;
       font-size: 12.5px;
@@ -152,7 +162,7 @@
       <img src="apple-touch-icon.png?v=4" alt="Grillo Dorado" style="width:52px;height:52px;border-radius:13px;box-shadow:0 4px 12px rgba(15,23,42,0.18);">
       <div>
       <h1>Panel de Nelly</h1>
-      <p>Cero ruido · Solo lo vivo y activo esta semana (actualizado 13 dic 2026)</p>
+      <p>Cero ruido · Solo lo vivo y activo esta semana (actualizado 14 dic 2026)</p>
       </div>
       <button id="btn-refresh" onclick="location.replace(location.pathname+'?r='+Date.now())" style="margin-left:auto;background:#FFFFFF;border:1px solid #CBD5E1;color:#334155;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer;">🔄 Actualizar</button>
     </header>
@@ -192,6 +202,20 @@
           </a>
           <a class="btn btn-hpc" href="ppts/hpc-assignment-vi-report.pdf" target="_blank" rel="noopener">
             <span>📄 Informe Técnico Final (6 pág PDF)</span><span>↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="badge badge-bio">🧬 Compendio · Cuerpo y Mente</span>
+        <h2>Biologizaciones</h2>
+        <p class="meta">Fichas que integran <strong>biología celular</strong>, <strong>Bioneuroemoción / Hamer</strong> y <strong>Manuel Requena</strong>.</p>
+        <div class="links">
+          <a class="btn btn-bio" href="pages/biologizaciones.html#gripe">
+            <span>🤧 Ficha #01 — Gripe (3 miradas)</span><span>→</span>
+          </a>
+          <a class="btn btn-bio" href="pages/biologizaciones.html">
+            <span>📚 Abrir compendio completo</span><span>→</span>
           </a>
         </div>
       </section>
