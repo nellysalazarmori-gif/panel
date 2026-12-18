@@ -163,13 +163,13 @@
 
   <main class="wrap">
     <div class="meta-bar">
-      <span class="badge">🛡️ ISO/IEC 42001 · Átomo 5 · Cláusulas 4.1 y 4.2</span>
-      <span class="date">Actualizado 17 dic 2026</span>
+      <span class="badge">🎓 UNED Memoria · 1.1 Ebbinghaus vs. Bartlett</span>
+      <span class="date">Actualizado 18 dic 2026</span>
     </div>
 
     <div class="audio-bar">
-      <span class="hint"><strong>🎧 Audio en voz natural</strong> (historia + norma + 3 trampas de examen PECB)</span>
-      <audio id="player" controls preload="metadata" src="../audio/estudio-actual.mp3?v=7"></audio>
+      <span class="hint"><strong>🎧 Audio en voz natural</strong> (historia + experimentos + 3 claves de examen UNED)</span>
+      <audio id="player" controls preload="metadata" src="../audio/estudio-actual.mp3?v=8"></audio>
       <div class="audio-controls">
         <button class="btn" onclick="skip(-15)">⏪ 15s</button>
         <button class="btn" onclick="skip(15)">15s ⏩</button>
@@ -180,35 +180,28 @@
     </div>
 
     <article class="story" id="story-text">
-      <h1>Átomo 5. El mapa antes de construir: Cláusulas 4.1 y 4.2 de ISO/IEC 42001</h1>
+      <h1>Historia 1.1. Ebbinghaus (1885) y la curva del olvido vs. Bartlett (1932) y La guerra de los fantasmas</h1>
 
-      <p>Imagina a Lucía, directora de tecnología de una clínica privada en Lima, que sueña con lanzar un asistente de inteligencia artificial para priorizar citas médicas. Antes de escribir una sola línea de código o comprar un modelo, su auditora le hace una pausa y le dice: <em>«Nadie levanta un edificio sin estudiar primero el terreno y a los vecinos»</em>. En ISO/IEC 42001, ese terreno es la <strong>Cláusula 4: Contexto de la organización</strong>.</p>
+      <p>Imagina una habitación silenciosa en Berlín, en <strong>1885</strong>. El psicólogo alemán <strong>Hermann Ebbinghaus</strong> está sentado solo frente a un reloj de bolsillo y una pila de tarjetas escritas a mano. En cada tarjeta no hay poemas ni historias, sino <strong>sílabas sin sentido</strong> de tres letras (consonante-vocal-consonante: <em>BOK, ZAT, PIF</em>). Ebbinghaus decidió ser su propio y único sujeto experimental para demostrar que la memoria podía medirse con el rigor de la física, evitando que el significado o las emociones contaminaran los datos.</p>
 
-      <p><strong>1. Cláusula 4.1 — Comprensión de la organización y de su contexto.</strong><br>
-      La organización debe determinar las <strong>cuestiones externas e internas</strong> que son pertinentes para su propósito y que afectan su capacidad para lograr los resultados previstos de su Sistema de Gestión de la IA (SGIA / AIMS).</p>
+      <p>Con el <strong>método de los ahorros</strong>, memorizaba listas hasta repetirlas dos veces seguidas sin errores. Luego dejaba pasar distintos intervalos (20 minutos, 1 hora, 1 día, 1 semana) y volvía a reaprender la misma lista, midiendo cuánto tiempo o ensayos se ahorraba la segunda vez.</p>
 
-      <p><strong>Cuestiones externas:</strong> leyes aplicables (incluidos los usos prohibidos de la IA), políticas y decisiones de reguladores, cultura, valores y ética, incentivos o consecuencias del uso previsto, y panorama competitivo.</p>
+      <p>De ahí nació la <strong>curva del olvido</strong>: el olvido no es lineal ni lento al principio, sino una <strong>caída abrupta y rapidísima justo después de aprender</strong>, seguida de una estabilización lenta y asintótica (función logarítmica). También descubrió la ventaja de la <strong>práctica distribuida</strong> frente a la masiva: repasar un poco cada día retiene mucho más que un atracón la noche antes del examen.</p>
 
-      <p><strong>Cuestiones internas:</strong> gobernanza, políticas y procedimientos, objetivos de la organización, obligaciones contractuales y el <strong>propósito previsto</strong> del sistema de IA que se va a desarrollar o usar.</p>
+      <p>Casi cincuenta años después, en Cambridge (<strong>1932</strong>), el británico <strong>Frederic Bartlett</strong> criticó a Ebbinghaus: en la vida real nadie memoriza sílabas sin sentido; recordamos historias con significado y cultura. Bartlett dio a leer a estudiantes británicos el relato folclórico indígena <em><strong>La guerra de los fantasmas</strong></em> (con canoas, fantasmas y una sustancia negra al morir un guerrero).</p>
 
-      <p><strong>Dos requisitos propios de ISO/IEC 42001 en 4.1 (clave de examen):</strong><br>
-      Primero, la organización debe considerar el <strong>propósito previsto</strong> de los sistemas de IA que desarrolle, provea o use, y <strong>determinar sus roles</strong> respecto a ellos (proveedor, productor/desarrollador, cliente/usuario, colaborador/integrador, según la Nota 1 e ISO/IEC 22989). Una misma organización puede tener <strong>más de un rol a la vez</strong>, y eso define qué controles del Anexo A le aplican y con qué profundidad.<br>
-      Segundo, por la <strong>Enmienda de cambio climático</strong> (UNE-ISO/IEC 42001:2025 / Amd 1:2024), la organización debe <strong>determinar si el cambio climático es una cuestión pertinente</strong> (por ejemplo, el consumo energético de centros de datos o el entrenamiento de modelos).</p>
+      <p>Luego les pidió reproducirlo de memoria repetidas veces a lo largo de días, semanas y meses (<strong>reproducción repetida</strong>; cuando pasa de una persona a otra en cadena se llama <strong>reproducción serial</strong>). Los estudiantes no solo olvidaban detalles: <strong>transformaban y distorsionaban</strong> la historia para que encajara con su cultura (canoas → botes, caza de focas → pesca, desaparición de lo sobrenatural). Bartlett llamó a esto <strong>esfuerzo en pos del significado</strong>.</p>
 
-      <p><strong>2. Cláusula 4.2 — Necesidades y expectativas de las partes interesadas (3 pasos obligatorios).</strong><br>
-      Aquí analizamos a los «vecinos» del SGIA:<br>
-      • <strong>Paso 1:</strong> Determinar las <strong>partes interesadas pertinentes</strong> (en el caso de Lucía: pacientes como sujetos de la IA, médicos usuarios, reguladores de salud/datos, proveedores de nube/modelos).<br>
-      • <strong>Paso 2:</strong> Determinar sus <strong>requisitos pertinentes</strong> (recordando que también pueden incluir requisitos relacionados con el cambio climático).<br>
-      • <strong>Paso 3:</strong> Determinar <strong>cuáles de esos requisitos se abordarán mediante el SGIA</strong>. No estás obligada a satisfacer todos los deseos de todo el mundo dentro del sistema: se filtra y se decide cuáles sí se abordan.</p>
+      <p>Su conclusión revolucionó la psicología: <strong>la memoria no es una cámara ni un almacén pasivo, sino un proceso reconstructivo</strong> guiado por <strong>esquemas</strong> (estructuras mentales activas de conocimiento previo que orientan cómo interpretamos, almacenamos y reconstruimos el recuerdo).</p>
 
-      <p><strong>3. Las 3 trampas clásicas del examen PECB:</strong><br>
-      • <strong>Trampa #1 (Información documentada):</strong> Ni 4.1 ni 4.2 exigen explícitamente en la norma conservar <em>información documentada</em> (ambas dicen «debe determinar»). Aunque en la práctica se documente en un FODA o matriz, la primera cláusula del bloque 4 que sí exige estar <strong>disponible como información documentada</strong> es la <strong>4.3 (Alcance)</strong>.<br>
-      • <strong>Trampa #2 (Cambio climático):</strong> No obliga a toda empresa a reducir emisiones en 4.1; lo obligatorio es <strong>determinar si es una cuestión pertinente</strong>.<br>
-      • <strong>Trampa #3 (Conexión con 4.3):</strong> Las cuestiones de 4.1 y los requisitos de 4.2 son las <strong>entradas obligatorias</strong> que deben considerarse para definir el <strong>alcance del SGIA (4.3)</strong>.</p>
+      <p><strong>Las 3 claves de oro para el examen UNED:</strong><br>
+      • <strong>Ebbinghaus (1885):</strong> tradición empirista/laboratorio estricto → <strong>alto control experimental, baja validez ecológica</strong> (sílabas sin sentido, 1 sujeto, método de los ahorros).<br>
+      • <strong>Curva del olvido:</strong> caída muy rápida inicial + meseta suave asintótica (función logarítmica, nunca lineal).<br>
+      • <strong>Bartlett (1932):</strong> enfoque constructivista/ecológico → <strong>alta validez ecológica, menor control experimental</strong>. Memoria <strong>reconstructiva</strong>, <strong>esquemas</strong> y <strong>esfuerzo en pos del significado</strong> (omisiones, racionalizaciones y distorsiones culturales).</p>
     </article>
 
     <div class="next-note">
-      <strong>Jueves · ISO/IEC 42001 (5/21 átomos)</strong> · Cuando termines de escuchar, dime en el chat y hacemos el mini-test de 5 preguntas estilo PECB. Mañana viernes toca <em>UNED 2.º curso</em>.
+      <strong>Viernes · UNED Memoria (1.1)</strong> · Cuando termines de escuchar, dime en el chat y hacemos tus <strong>5 preguntas de recuerdo activo</strong> (sin opciones fáciles). El martes 22 toca <em>ISO/IEC 42001 — Átomo 6 (Cláusula 4.3, Alcance)</em>.
     </div>
   </main>
 
