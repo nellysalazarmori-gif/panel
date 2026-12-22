@@ -163,13 +163,13 @@
 
   <main class="wrap">
     <div class="meta-bar">
-      <span class="badge">🎓 UNED Fisiológica · 1.1 Potencial de Acción y Ley del Todo o Nada</span>
-      <span class="date">Actualizado 21 dic 2026</span>
+      <span class="badge">🛡️ ISO/IEC 42001 · Átomo 6 (Cláusula 4.3: Alcance)</span>
+      <span class="date">Actualizado 22 dic 2026</span>
     </div>
 
     <div class="audio-bar">
-      <span class="hint"><strong>🎧 Audio en voz natural</strong> (historia + fisiología + 3 claves de examen UNED)</span>
-      <audio id="player" controls preload="metadata" src="../audio/estudio-actual.mp3?v=9"></audio>
+      <span class="hint"><strong>🎧 Audio en voz natural</strong> (caso real + Cláusula 4.3 + 3 claves de examen Lead Implementer)</span>
+      <audio id="player" controls preload="metadata" src="../audio/estudio-actual.mp3?v=10"></audio>
       <div class="audio-controls">
         <button class="btn" onclick="skip(-15)">⏪ 15s</button>
         <button class="btn" onclick="skip(15)">15s ⏩</button>
@@ -180,30 +180,31 @@
     </div>
 
     <article class="story" id="story-text">
-      <h1>Historia 1.1. Hodgkin y Huxley (1952): el axón gigante del calamar y la ley del todo o nada</h1>
+      <h1>Átomo 6. Cláusula 4.3: Cómo definir el Alcance del SGIA (y la trampa clásica de las exclusiones)</h1>
 
-      <p>Imagina un laboratorio costero en Plymouth, Inglaterra, en el verano de <strong>1939</strong>, justo antes de la Segunda Guerra Mundial. Dos jóvenes fisiólogos británicos, <strong>Alan Hodgkin y Andrew Huxley</strong>, miran por el microscopio una fibra nerviosa tan gruesa que puede verse a simple vista: el <strong>axón gigante del calamar</strong>. Mide casi un milímetro de diámetro (cien veces más ancho que un axón humano). Gracias a ese tamaño extraordinario, pudieron introducir un microelectrodo directamente dentro de la neurona y medir por primera vez la electricidad real del sistema nervioso.</p>
+      <p>Imagina que te contratan como consultora <strong>Lead Implementer</strong> en una clínica mediana en Lima. La dirección quiere certificarse en <strong>ISO/IEC 42001</strong> y te dice dos cosas que suenan razonables, pero esconden errores fatales de auditoría: primero, <em>«incluyamos solo el área de marketing porque es más fácil y dejemos fuera el asistente de IA que prioriza pacientes»</em>; y segundo, <em>«como usamos la API de un proveedor externo en la nube, ese modelo queda fuera de nuestro alcance y no es nuestra responsabilidad»</em>.</p>
 
-      <p>Cuando la neurona está en reposo, el interior es más negativo que el exterior: alrededor de <strong>−70 mV</strong>. Ese es el <strong>potencial de reposo</strong>, mantenido activamente por la <strong>bomba de sodio-potasio (Na⁺/K⁺)</strong>, que expulsa 3 iones de sodio (Na⁺) por cada 2 de potasio (K⁺) que introduce.</p>
+      <p>Aquí entra la <strong>Cláusula 4.3</strong>: determinar el <strong>alcance</strong> del Sistema de Gestión de IA (SGIA / AIMS). Definir el alcance significa trazar con precisión los <strong>límites y la aplicabilidad</strong> del sistema: qué unidades, productos, procesos, ubicaciones y roles de IA quedan cubiertos y cuáles no.</p>
 
-      <p>Cuando llegan estímulos que despolarizan la membrana hasta alcanzar el <strong>umbral de excitación (~ −55 mV)</strong>, ocurre algo espectacular: se abren en cascada los <strong>canales de sodio (Na⁺) dependientes de voltaje</strong>. El sodio entra de golpe al interior de la célula y el voltaje se dispara hasta <strong>+30 o +40 mV</strong>. Eso es el <strong>potencial de acción</strong>.</p>
+      <p>Para trazar ese alcance, la norma exige considerar obligatoriamente <strong>3 insumos</strong>:<br>
+      1. Las <strong>cuestiones externas e internas</strong> de la <strong>Cláusula 4.1</strong> (incluyendo el rol de la organización ante la IA: proveedor, desarrollador o usuario/implementador).<br>
+      2. Los <strong>requisitos de las partes interesadas</strong> de la <strong>Cláusula 4.2</strong>.<br>
+      3. Las <strong>interfaces y dependencias</strong> entre las actividades realizadas por la organización y las realizadas por <strong>otras organizaciones</strong> (proveedores de modelos/APIs, nubes, terceros de datos o clientes).</p>
 
-      <p>Inmediatamente después, los canales de sodio se inactivan y se abren los <strong>canales de potasio (K⁺)</strong>. El potasio sale de la neurona y devuelve el voltaje hacia abajo: es la <strong>repolarización</strong>, que incluso se pasa brevemente por debajo del reposo (<strong>hiperpolarización</strong>).</p>
+      <p>Además, existe un requisito de auditoría innegociable: el alcance <strong>debe mantenerse como información documentada</strong>. Si solo existe en la cabeza de la gerencia y no está escrito y accesible, es una No Conformidad directa.</p>
 
-      <p>Durante la fase en que los canales de sodio están inactivados, ningún estímulo —por fuerte que sea— puede disparar otro impulso: es el <strong>periodo refractario absoluto</strong>. Justo después viene el <strong>periodo refractario relativo</strong>, donde sí puede dispararse otro impulso, pero solo con un estímulo más intenso de lo normal. Esto garantiza que el impulso viaje siempre en una sola dirección (conducción unidireccional).</p>
+      <p><strong>Las 2 trampas clásicas del examen Lead Implementer:</strong><br>
+      • <strong>Trampa 1 — «El alcance debe cubrir el 100% de la empresa»:</strong> <strong>FALSO.</strong> Sí puedes acotar el alcance a una unidad de negocio, línea de producto o proceso concreto, siempre que las fronteras sean honestas y coherentes (sin hacer <em>cherry-picking</em> tramposo para esconder el sistema de IA más riesgoso que sostiene tu servicio).<br>
+      • <strong>Trampa 2 — «Puedo excluir cláusulas o tercerizar la responsabilidad»:</strong> <strong>FALSO.</strong> Todos los requisitos de las <strong>Cláusulas 4 a 10 son obligatorios</strong> dentro del alcance definido, y usar un proveedor externo de IA <strong>no</strong> te libera de gestionar esas interfaces y dependencias. Las exclusiones justificadas solo aplican a <strong>controles específicos del Anexo A</strong> (en la Declaración de Aplicabilidad / SoA, Cláusula 6.1.3), nunca saltándose cláusulas centrales.</p>
 
-      <p>Y aquí viene la <strong>ley del todo o nada</strong>: si el estímulo no llega al umbral, no hay potencial de acción; si lo supera, el potencial tiene <strong>siempre exactamente la misma amplitud</strong> (nunca es más grande por ser un estímulo más fuerte). Entonces, ¿cómo codifica el cerebro la intensidad de un estímulo? Mediante la <strong>tasa de disparo</strong> (aumentando la frecuencia de potenciales de acción por segundo).</p>
-
-      <p>Finalmente, en los axones con <strong>mielina</strong>, el impulso no recorre cada milímetro, sino que salta de un <strong>nódulo de Ranvier</strong> al siguiente: es la <strong>conducción saltatoria</strong>, que ahorra energía y multiplica la velocidad de transmisión.</p>
-
-      <p><strong>Las 3 claves de oro para el examen UNED:</strong><br>
-      • <strong>Ley del todo o nada:</strong> la amplitud del potencial de acción es siempre igual; la intensidad del estímulo se codifica por <strong>frecuencia (tasa de disparo)</strong>.<br>
-      • <strong>Iones clave:</strong> despolarización = <strong>entrada masiva de Na⁺</strong>; repolarización = <strong>salida de K⁺</strong>; bomba Na⁺/K⁺ = 3 Na⁺ fuera / 2 K⁺ dentro.<br>
-      • <strong>Refractario y mielina:</strong> el periodo refractario absoluto asegura la <strong>conducción unidireccional</strong>; la mielina produce <strong>conducción saltatoria</strong> entre nódulos de Ranvier.</p>
+      <p><strong>Las 3 claves de oro para el examen ISO/IEC 42001:</strong><br>
+      • <strong>3 insumos obligatorios de 4.3:</strong> Cláusula 4.1 + Cláusula 4.2 + <strong>interfaces y dependencias con terceros</strong>.<br>
+      • <strong>Evidencia obligatoria:</strong> el alcance siempre debe estar como <strong>información documentada</strong>.<br>
+      • <strong>Límites y exclusiones:</strong> acotar a un área o producto sí es válido; excluir Cláusulas 4–10 o desligarse de proveedores de IA por tercerización es <strong>No Conformidad</strong>.</p>
     </article>
 
     <div class="next-note">
-      <strong>Lunes 21 dic · UNED Psicología Fisiológica (1.1)</strong> · Cuando termines de escuchar, dime en el chat y hacemos tus <strong>5 preguntas de recuerdo activo</strong> (sin opciones fáciles). Mañana martes 22 toca <em>ISO/IEC 42001 — Átomo 6 (Cláusula 4.3, Alcance)</em>.
+      <strong>Martes 22 dic · ISO/IEC 42001 (Átomo 6/21)</strong> · Cuando termines de escuchar, dime en el chat y hacemos tus <strong>5 preguntas de recuerdo activo</strong> (sin opciones fáciles). Mañana miércoles 23 toca <em>UNED Diseños / Psicometría 1.1</em>.
     </div>
   </main>
 
