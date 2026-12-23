@@ -163,13 +163,13 @@
 
   <main class="wrap">
     <div class="meta-bar">
-      <span class="badge">🛡️ ISO/IEC 42001 · Átomo 6 (Cláusula 4.3: Alcance)</span>
-      <span class="date">Actualizado 22 dic 2026</span>
+      <span class="badge">🎓 UNED Psicometría · 1.1 Fiabilidad vs. Validez</span>
+      <span class="date">Actualizado 23 dic 2026</span>
     </div>
 
     <div class="audio-bar">
-      <span class="hint"><strong>🎧 Audio en voz natural</strong> (caso real + Cláusula 4.3 + 3 claves de examen Lead Implementer)</span>
-      <audio id="player" controls preload="metadata" src="../audio/estudio-actual.mp3?v=10"></audio>
+      <span class="hint"><strong>🎧 Audio en voz natural</strong> (historia + fórmula TCT + 3 claves de examen UNED)</span>
+      <audio id="player" controls preload="metadata" src="../audio/estudio-actual.mp3?v=11"></audio>
       <div class="audio-controls">
         <button class="btn" onclick="skip(-15)">⏪ 15s</button>
         <button class="btn" onclick="skip(15)">15s ⏩</button>
@@ -180,31 +180,27 @@
     </div>
 
     <article class="story" id="story-text">
-      <h1>Átomo 6. Cláusula 4.3: Cómo definir el Alcance del SGIA (y la trampa clásica de las exclusiones)</h1>
+      <h1>Historia 1.1. Charles Spearman (1904): X = V + E y la diferencia entre fiabilidad y validez</h1>
 
-      <p>Imagina que te contratan como consultora <strong>Lead Implementer</strong> en una clínica mediana en Lima. La dirección quiere certificarse en <strong>ISO/IEC 42001</strong> y te dice dos cosas que suenan razonables, pero esconden errores fatales de auditoría: primero, <em>«incluyamos solo el área de marketing porque es más fácil y dejemos fuera el asistente de IA que prioriza pacientes»</em>; y segundo, <em>«como usamos la API de un proveedor externo en la nube, ese modelo queda fuera de nuestro alcance y no es nuestra responsabilidad»</em>.</p>
+      <p>Imagina a <strong>Charles Spearman</strong> en Inglaterra, en <strong>1904</strong>, tratando de resolver un problema que volvía locos a los primeros psicólogos: medir la altura con una cinta métrica es sencillo, pero ¿cómo mides algo invisible como la inteligencia, la ansiedad o la memoria? Cada vez que aplicas un test a una persona, el resultado varía un poco por el cansancio, el ruido de la sala, los nervios o la suerte al adivinar.</p>
 
-      <p>Aquí entra la <strong>Cláusula 4.3</strong>: determinar el <strong>alcance</strong> del Sistema de Gestión de IA (SGIA / AIMS). Definir el alcance significa trazar con precisión los <strong>límites y la aplicabilidad</strong> del sistema: qué unidades, productos, procesos, ubicaciones y roles de IA quedan cubiertos y cuáles no.</p>
+      <p>Spearman propuso la ecuación que fundó la <strong>Teoría Clásica de los Tests (TCT)</strong>: <strong>X = V + E</strong>. <strong>X</strong> es la puntuación observada que saca la persona; <strong>V</strong> es su puntuación verdadera (la que nunca vemos directamente); y <strong>E</strong> es el <strong>error de medida aleatorio</strong>. Cuanto menor es ese error aleatorio, más fiable es el test.</p>
 
-      <p>Para trazar ese alcance, la norma exige considerar obligatoriamente <strong>3 insumos</strong>:<br>
-      1. Las <strong>cuestiones externas e internas</strong> de la <strong>Cláusula 4.1</strong> (incluyendo el rol de la organización ante la IA: proveedor, desarrollador o usuario/implementador).<br>
-      2. Los <strong>requisitos de las partes interesadas</strong> de la <strong>Cláusula 4.2</strong>.<br>
-      3. Las <strong>interfaces y dependencias</strong> entre las actividades realizadas por la organización y las realizadas por <strong>otras organizaciones</strong> (proveedores de modelos/APIs, nubes, terceros de datos o clientes).</p>
+      <p>Para no confundir jamás <strong>fiabilidad</strong> con <strong>validez</strong> en un examen de la UNED, piensa en un arquero disparando flechas a una diana:</p>
 
-      <p>Además, existe un requisito de auditoría innegociable: el alcance <strong>debe mantenerse como información documentada</strong>. Si solo existe en la cabeza de la gerencia y no está escrito y accesible, es una No Conformidad directa.</p>
+      <p>• <strong>Fiabilidad</strong> es la <strong>precisión y consistencia</strong> de la medida: si disparas cinco veces y todas las flechas caen juntas en el mismo punto, tienes alta fiabilidad, aunque ese punto esté en una esquina lejos del centro. En un test significa resultados estables al repetir la medición o coherencia entre sus ítems (como el <strong>alfa de Cronbach</strong>).<br>
+      • <strong>Validez</strong> es <strong>acertar en el centro de la diana</strong>: significa que el test mide realmente el constructo que dice medir (y que las inferencias hechas a partir de sus puntuaciones son adecuadas). Por ejemplo, una báscula que siempre marca exactamente 3 kg de más es <strong>muy fiable</strong> (estable), pero <strong>no es válida</strong> (tiene un <strong>error sistemático</strong>).</p>
 
-      <p><strong>Las 2 trampas clásicas del examen Lead Implementer:</strong><br>
-      • <strong>Trampa 1 — «El alcance debe cubrir el 100% de la empresa»:</strong> <strong>FALSO.</strong> Sí puedes acotar el alcance a una unidad de negocio, línea de producto o proceso concreto, siempre que las fronteras sean honestas y coherentes (sin hacer <em>cherry-picking</em> tramposo para esconder el sistema de IA más riesgoso que sostiene tu servicio).<br>
-      • <strong>Trampa 2 — «Puedo excluir cláusulas o tercerizar la responsabilidad»:</strong> <strong>FALSO.</strong> Todos los requisitos de las <strong>Cláusulas 4 a 10 son obligatorios</strong> dentro del alcance definido, y usar un proveedor externo de IA <strong>no</strong> te libera de gestionar esas interfaces y dependencias. Las exclusiones justificadas solo aplican a <strong>controles específicos del Anexo A</strong> (en la Declaración de Aplicabilidad / SoA, Cláusula 6.1.3), nunca saltándose cláusulas centrales.</p>
+      <p>Aquí está la regla de oro que cae en casi todos los exámenes: <strong>la fiabilidad es condición necesaria, pero no suficiente, para la validez</strong>. Si las flechas caen repartidas al azar por toda la pared (sin fiabilidad), es imposible acertar de forma consistente en el centro (no puede haber validez). En cambio, un test sí puede ser muy fiable y, a la vez, completamente inválido.</p>
 
-      <p><strong>Las 3 claves de oro para el examen ISO/IEC 42001:</strong><br>
-      • <strong>3 insumos obligatorios de 4.3:</strong> Cláusula 4.1 + Cláusula 4.2 + <strong>interfaces y dependencias con terceros</strong>.<br>
-      • <strong>Evidencia obligatoria:</strong> el alcance siempre debe estar como <strong>información documentada</strong>.<br>
-      • <strong>Límites y exclusiones:</strong> acotar a un área o producto sí es válido; excluir Cláusulas 4–10 o desligarse de proveedores de IA por tercerización es <strong>No Conformidad</strong>.</p>
+      <p><strong>Las 3 claves de oro para el examen UNED:</strong><br>
+      • <strong>Ecuación TCT (Spearman, 1904):</strong> <code>X = V + E</code>. La fiabilidad se ve afectada por el <strong>error aleatorio</strong>; la validez, por el <strong>error sistemático</strong>.<br>
+      • <strong>Fiabilidad vs. Validez:</strong> fiabilidad = estabilidad/consistencia de la medida; validez = adecuación de las inferencias sobre lo que el test pretende medir.<br>
+      • <strong>Relación clave:</strong> la fiabilidad es condición <strong>necesaria pero no suficiente</strong> para la validez (puede haber fiabilidad sin validez, nunca validez sin fiabilidad).</p>
     </article>
 
     <div class="next-note">
-      <strong>Martes 22 dic · ISO/IEC 42001 (Átomo 6/21)</strong> · Cuando termines de escuchar, dime en el chat y hacemos tus <strong>5 preguntas de recuerdo activo</strong> (sin opciones fáciles). Mañana miércoles 23 toca <em>UNED Diseños / Psicometría 1.1</em>.
+      <strong>Miércoles 23 dic · UNED Psicometría / Diseños (1.1)</strong> · Cuando termines de escuchar, dime en el chat y hacemos tus <strong>5 preguntas de recuerdo activo</strong> (sin opciones fáciles). Mañana jueves 24 toca <em>ISO/IEC 42001 — Átomo 7 (Cláusulas 5.1 y 5.2)</em>.
     </div>
   </main>
 
